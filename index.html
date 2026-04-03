@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operations Research — Zero to Hero 🚀</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05090f;
+  --surface: #0c1828;
+  --card: #101f35;
+  --card2: #152a45;
+  --border: rgba(34,211,238,0.12);
+  --border2: rgba(251,191,36,0.15);
+  --cyan: #22d3ee;
+  --cyan2: #06b6d4;
+  --amber: #fbbf24;
+  --amber2: #f59e0b;
+  --emerald: #34d399;
+  --rose: #fb7185;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --sora: 'Sora', sans-serif;
+  --outfit: 'Outfit', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--outfit);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── HEADER ─── */
+.header{
+  background:linear-gradient(135deg,#070f1d 0%,#0a1929 50%,#071420 100%);
+  border-bottom:1px solid var(--border);
+  padding:24px 32px 0;
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(12px);
+}
+.header-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.logo{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--cyan),var(--amber));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  box-shadow:0 0 20px rgba(34,211,238,0.3);
+}
+.header-title h1{
+  font-family:var(--sora);
+  font-size:clamp(18px,2.5vw,24px);
+  font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.header-title p{font-size:13px;color:var(--text2);margin-top:2px}
+.tabs{
+  display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:12px 20px;
+  background:transparent;border:none;
+  color:var(--text2);font-family:var(--outfit);font-size:13px;font-weight:500;
+  cursor:pointer;border-radius:10px 10px 0 0;
+  transition:all 0.25s;white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.tab.active{
+  color:var(--cyan);border-bottom-color:var(--cyan);
+  background:rgba(34,211,238,0.06);
+}
+
+/* ─── MAIN ─── */
+main{padding:28px 20px;max-width:1100px;margin:0 auto}
+.section{display:none}
+.section.active{display:block;animation:fadeIn 0.35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── CARDS & UTILITIES ─── */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;padding:22px;
+}
+.chip{
+  display:inline-block;padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+}
+.chip-cyan{background:rgba(34,211,238,0.15);color:var(--cyan)}
+.chip-amber{background:rgba(251,191,36,0.15);color:var(--amber)}
+.chip-emerald{background:rgba(52,211,153,0.15);color:var(--emerald)}
+.chip-rose{background:rgba(251,113,133,0.15);color:var(--rose)}
+h2{font-family:var(--sora);font-size:20px;font-weight:700;margin-bottom:16px}
+h3{font-family:var(--sora);font-size:15px;font-weight:600;margin-bottom:10px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.mt{margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 22px;border-radius:10px;border:none;
+  font-family:var(--outfit);font-size:14px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#05090f}
+.btn-cyan:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,211,238,0.35)}
+.btn-amber{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#05090f}
+.btn-amber:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(251,191,36,0.35)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{padding:7px 16px;font-size:13px}
+
+/* ─── NOTES SECTION ─── */
+.story-box{
+  background:linear-gradient(135deg,rgba(34,211,238,0.06),rgba(251,191,36,0.06));
+  border:1px solid rgba(34,211,238,0.2);
+  border-radius:16px;padding:24px;margin-bottom:24px;
+}
+.story-box p{color:var(--text2);line-height:1.8;font-size:14px}
+.story-box .highlight{color:var(--amber);font-weight:600}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.note-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:20px;
+  border-left:3px solid var(--cyan);
+  transition:transform 0.2s,border-color 0.2s;
+}
+.note-card:hover{transform:translateY(-2px);border-left-color:var(--amber)}
+.note-card h3{color:var(--cyan);font-size:14px;margin-bottom:10px}
+.note-card ul{list-style:none;padding:0}
+.note-card ul li{
+  font-size:13px;color:var(--text2);padding:5px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  padding-left:14px;position:relative;
+}
+.note-card ul li::before{content:'›';position:absolute;left:0;color:var(--amber)}
+.formula-box{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:14px;margin-top:10px;
+  font-family:var(--mono);font-size:13px;color:var(--emerald);
+  line-height:1.7;
+}
+.cheatsheet{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:14px;padding:20px;margin-top:20px;
+}
+.cheat-row{
+  display:flex;gap:12px;padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  align-items:flex-start;
+}
+.cheat-row:last-child{border-bottom:none}
+.cheat-term{
+  color:var(--amber);font-weight:600;font-size:13px;
+  min-width:180px;font-family:var(--mono);
+}
+.cheat-def{color:var(--text2);font-size:13px;line-height:1.5}
+.trap-card{
+  background:rgba(251,113,133,0.06);
+  border:1px solid rgba(251,113,133,0.2);
+  border-radius:12px;padding:16px;
+}
+.trap-card h4{color:var(--rose);font-size:13px;font-weight:600;margin-bottom:6px}
+.trap-card p{color:var(--text2);font-size:13px;line-height:1.5}
+
+/* ─── FLASHCARDS ─── */
+.fc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:gap}
+.fc-controls{display:flex;gap:10px;flex-wrap:wrap}
+.fc-progress{
+  text-align:center;color:var(--text2);font-size:13px;margin-bottom:16px;
+}
+.fc-scene{
+  width:100%;height:260px;perspective:1200px;cursor:pointer;
+  margin-bottom:20px;
+}
+.fc-card{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;transition:transform 0.55s cubic-bezier(.4,.2,.2,1);
+}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px;text-align:center;
+}
+.fc-front{
+  background:linear-gradient(135deg,#0e1f35,#152a45);
+  border:1px solid var(--border);
+}
+.fc-back{
+  background:linear-gradient(135deg,#0d2235,rgba(34,211,238,0.08));
+  border:1px solid rgba(34,211,238,0.3);
+  transform:rotateY(180deg);
+}
+.fc-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:12px}
+.fc-front .fc-label{color:var(--amber)}
+.fc-back .fc-label{color:var(--cyan)}
+.fc-front h2{font-family:var(--sora);font-size:clamp(16px,3vw,22px);font-weight:700;color:var(--text)}
+.fc-back p{font-size:clamp(12px,2vw,14px);line-height:1.75;color:var(--text2);max-width:480px}
+.fc-back .fc-highlight{color:var(--cyan);font-weight:600}
+.fc-nav{display:flex;justify-content:center;gap:12px;align-items:center}
+.fc-nav span{color:var(--text2);font-size:14px;min-width:80px;text-align:center}
+.fc-status-btns{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.fc-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fc-topic-btn{
+  padding:5px 14px;border-radius:99px;border:1px solid var(--border);
+  background:transparent;color:var(--text2);font-family:var(--outfit);font-size:12px;
+  cursor:pointer;transition:all 0.2s;
+}
+.fc-topic-btn.active{background:rgba(34,211,238,0.15);border-color:var(--cyan);color:var(--cyan)}
+
+/* ─── MCQ SECTION ─── */
+.mcq-toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px;
+}
+.select-styled{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);font-family:var(--outfit);font-size:13px;
+  padding:8px 14px;border-radius:10px;cursor:pointer;
+  outline:none;
+}
+.select-styled:focus{border-color:var(--cyan)}
+.mcq-stats{
+  display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;
+}
+.stat-box{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:12px 18px;text-align:center;min-width:90px;
+}
+.stat-box .n{font-size:22px;font-weight:700;color:var(--cyan);font-family:var(--sora)}
+.stat-box .l{font-size:11px;color:var(--text2);margin-top:2px}
+.progress-bar{
+  height:6px;background:var(--card2);border-radius:99px;
+  margin-bottom:20px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--cyan),var(--amber));
+  transition:width 0.4s ease;
+}
+.question-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:16px;
+  transition:border-color 0.3s;
+}
+.question-card.correct{border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.04)}
+.question-card.wrong{border-color:rgba(251,113,133,0.4);background:rgba(251,113,133,0.04)}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.q-num{font-family:var(--mono);font-size:12px;color:var(--text3);font-weight:600}
+.q-text{font-size:15px;color:var(--text);line-height:1.6;margin-bottom:18px;font-weight:500}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+  cursor:pointer;transition:all 0.2s;
+  font-size:14px;color:var(--text2);line-height:1.5;
+}
+.option:hover{border-color:rgba(34,211,238,0.3);background:rgba(34,211,238,0.04);color:var(--text)}
+.option.selected{border-color:var(--cyan);background:rgba(34,211,238,0.08);color:var(--text)}
+.option.correct-ans{border-color:var(--emerald);background:rgba(52,211,153,0.1);color:var(--emerald)}
+.option.wrong-ans{border-color:var(--rose);background:rgba(251,113,133,0.08);color:var(--rose)}
+.option.disabled{pointer-events:none}
+.opt-letter{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--card2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  flex-shrink:0;color:var(--text2);
+}
+.option.selected .opt-letter,.option.correct-ans .opt-letter{background:var(--cyan);color:#05090f}
+.option.wrong-ans .opt-letter{background:var(--rose);color:#05090f}
+.explanation{
+  margin-top:14px;padding:14px;border-radius:10px;
+  background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.15);
+  font-size:13px;color:var(--text2);line-height:1.6;
+  display:none;
+}
+.explanation.show{display:block;animation:fadeIn 0.3s ease}
+.explanation .ex-label{color:var(--cyan);font-weight:700;margin-bottom:4px;font-size:12px}
+.mcq-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:10px}
+
+/* ─── TRUE/FALSE ─── */
+.tf-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:14px;
+}
+.tf-card.tf-correct{border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.04)}
+.tf-card.tf-wrong{border-color:rgba(251,113,133,0.4);background:rgba(251,113,133,0.04)}
+.tf-text{font-size:15px;color:var(--text);line-height:1.6;margin-bottom:16px;font-weight:500}
+.tf-btns{display:flex;gap:10px}
+.tf-btn{
+  flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card2);color:var(--text2);
+  font-family:var(--outfit);font-size:14px;font-weight:600;cursor:pointer;
+  transition:all 0.2s;
+}
+.tf-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.tf-btn.tf-selected-t{background:rgba(52,211,153,0.15);border-color:var(--emerald);color:var(--emerald)}
+.tf-btn.tf-selected-f{background:rgba(251,113,133,0.15);border-color:var(--rose);color:var(--rose)}
+.tf-btn.disabled{pointer-events:none;opacity:.7}
+.tf-result{
+  margin-top:12px;padding:12px;border-radius:8px;
+  font-size:13px;line-height:1.5;display:none;
+}
+.tf-result.show{display:block;animation:fadeIn 0.3s}
+.tf-result.res-ok{background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);color:var(--emerald)}
+.tf-result.res-bad{background:rgba(251,113,133,0.08);border:1px solid rgba(251,113,133,0.2);color:var(--rose)}
+
+/* ─── EXAM MODE ─── */
+.exam-start{text-align:center;padding:40px 20px}
+.exam-start h2{font-family:var(--sora);font-size:28px;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--cyan),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.exam-start p{color:var(--text2);margin-bottom:28px;font-size:15px;line-height:1.7}
+.exam-setup{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:28px}
+.exam-opt{
+  background:var(--card);border:2px solid var(--border);border-radius:14px;
+  padding:18px 24px;text-align:center;cursor:pointer;transition:all 0.2s;min-width:130px;
+}
+.exam-opt:hover,.exam-opt.selected{border-color:var(--cyan);background:rgba(34,211,238,0.06)}
+.exam-opt .n{font-family:var(--sora);font-size:26px;font-weight:800;color:var(--cyan)}
+.exam-opt .l{font-size:12px;color:var(--text2);margin-top:4px}
+.exam-timer{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:10px 18px;font-family:var(--mono);
+  font-size:20px;font-weight:700;color:var(--amber);
+}
+.exam-timer.urgent{color:var(--rose);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.exam-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;flex-wrap:wrap;gap:12px;
+}
+.exam-results{
+  text-align:center;padding:40px 20px;
+  background:var(--card);border-radius:20px;
+  border:1px solid var(--border);
+}
+.score-circle{
+  width:130px;height:130px;border-radius:50%;
+  background:conic-gradient(var(--cyan) var(--pct), var(--card2) 0);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;position:relative;
+}
+.score-circle::after{
+  content:'';position:absolute;inset:12px;
+  background:var(--card);border-radius:50%;
+}
+.score-num{
+  position:relative;z-index:1;
+  font-family:var(--sora);font-size:28px;font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--amber));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.grade-badge{
+  display:inline-block;padding:8px 24px;border-radius:99px;
+  font-size:18px;font-weight:700;font-family:var(--sora);margin-bottom:20px;
+}
+.results-breakdown{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:500px){
+  .header{padding:16px 14px 0}
+  main{padding:16px 12px}
+  .tab{padding:10px 14px;font-size:12px}
+  .cheat-term{min-width:130px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo">🔬</div>
+    <div class="header-title">
+      <h1>Operations Research — Zero to Hero</h1>
+      <p>LP · Graphical Method · Sensitivity Analysis · 160+ MCQs · 30 T/F · Exam Mode</p>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" onclick="showTab('notes',this)">📖 Key Notes</button>
+    <button class="tab" onclick="showTab('flashcards',this)">🃏 Flashcards</button>
+    <button class="tab" onclick="showTab('mcq',this)">❓ MCQ Practice</button>
+    <button class="tab" onclick="showTab('tf',this)">✅ True / False</button>
+    <button class="tab" onclick="showTab('exam',this)">🎯 Exam Mode</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════ NOTES ══════════════════════════ -->
+<section class="section active" id="notes">
+
+  <div class="story-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="font-size:22px">🍋</span>
+      <h3 style="color:var(--amber);margin:0">The Whole Subject in ONE Story</h3>
+    </div>
+    <p>
+      Imagine your girlfriend has a <span class="highlight">lemonade stand</span>. She wants to make the most money — but she has limits: <span class="highlight">limited sugar, limited lemons, limited time</span>. So she asks: <em>"What is the best choice I can make with the things I have?"</em><br><br>
+      That is exactly what <span class="highlight">Operations Research (OR)</span> does. It uses math and logic to help people make the <span class="highlight">best decision under constraints</span>. <strong>Linear Programming</strong> is the main tool — it writes the goal (objective function) and the limits (constraints) as linear math, then finds the best answer at a <span class="highlight">corner point</span> of the feasible region. <strong>Sensitivity Analysis</strong> then asks: "What if things change a little?" — and uses <span class="highlight">shadow prices</span>, <span class="highlight">range of optimality</span>, and <span class="highlight">range of feasibility</span> to answer.
+    </p>
+  </div>
+
+  <div class="notes-grid">
+
+    <div class="note-card">
+      <h3>🔬 What is OR?</h3>
+      <ul>
+        <li>Application of scientific methods & tools to find the <strong>optimal decision</strong></li>
+        <li>Builds a <strong>simplified model</strong> of a real-life system</li>
+        <li>Concentrates on identifying <strong>variables and relationships</strong></li>
+        <li>Used in: forecasting, production, inventory, transportation</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🗂️ OR Procedure (4 Steps)</h3>
+      <ul>
+        <li><strong>Step 1:</strong> Identify the problem</li>
+        <li><strong>Step 2:</strong> Construct a model (resembles real world)</li>
+        <li><strong>Step 3:</strong> Derive solutions from the model</li>
+        <li><strong>Step 4:</strong> Implement the optimal decision</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>📐 LP Components</h3>
+      <ul>
+        <li><strong>Decision Variables:</strong> x₁, x₂ ≥ 0 (what we control)</li>
+        <li><strong>Objective Function:</strong> Max/Min Z = c₁x₁ + c₂x₂ (the goal)</li>
+        <li><strong>Constraints:</strong> Resource limits (≤, ≥, =)</li>
+        <li><strong>Non-negativity:</strong> x₁, x₂ ≥ 0 (always!)</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>✍️ LP Formulation Steps</h3>
+      <ul>
+        <li>Understand the problem</li>
+        <li>Identify decision variables</li>
+        <li>Write the objective function</li>
+        <li>Write each constraint</li>
+        <li>Add non-negativity constraints</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>📊 Graphical Method (7 Steps)</h3>
+      <ul>
+        <li>Convert inequalities → equations</li>
+        <li>Plot each line (use x & y intercepts)</li>
+        <li>Decide feasible side (test (0,0))</li>
+        <li>Find the common feasible region</li>
+        <li>Find corner points</li>
+        <li>Substitute corners into Z</li>
+        <li>Choose the best Z value</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⚠️ Special Cases</h3>
+      <ul>
+        <li><strong>Infeasible:</strong> No point satisfies all constraints</li>
+        <li><strong>Unbounded:</strong> Z can grow forever (all ≥ + maximize)</li>
+        <li><strong>Alternative Optimal:</strong> Objective line || boundary → infinite optima</li>
+        <li><strong>Degenerate:</strong> Corner point with slack = 0 in basic variable</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🔍 Sensitivity Analysis</h3>
+      <ul>
+        <li><strong>Post-optimality analysis</strong> — what if parameters change?</li>
+        <li>Examines changes in: objective coefficients & RHS values</li>
+        <li>Shadow price: change in Z per unit ↑ in RHS (binding only)</li>
+        <li>Reduced cost: how much coefficient must improve to enter solution</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>📏 Ranges</h3>
+      <ul>
+        <li><strong>Range of Optimality:</strong> Safe zone for <em>objective coefficients</em></li>
+        <li><strong>Range of Feasibility:</strong> Safe zone for <em>RHS values</em></li>
+        <li>Within optimality → same optimal basis</li>
+        <li>Within feasibility → same shadow price valid</li>
+        <li>Beyond either range → new optimal needed</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>⛓️ Binding vs Non-binding</h3>
+      <ul>
+        <li><strong>Binding:</strong> LHS = RHS at optimal (no slack)</li>
+        <li><strong>Non-binding:</strong> Has slack or surplus at optimal</li>
+        <li>Binding → positive shadow price</li>
+        <li>Non-binding → shadow price = 0</li>
+        <li>Binding constraints determine optimal corner</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>➕ Slack & Surplus</h3>
+      <ul>
+        <li><strong>Slack (s):</strong> Added to ≤ constraints → x₁+x₂+s=RHS</li>
+        <li><strong>Surplus (s):</strong> Subtracted from ≥ constraints → x₁+x₂-s=RHS</li>
+        <li>Slack = leftover capacity</li>
+        <li>Surplus = extra above minimum requirement</li>
+        <li>Both ≥ 0 always</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>💡 Case Study: Max P = 4X + 6Y</h3>
+      <ul>
+        <li>s.t. 2X+Y≤180, X+2Y≤160, X+Y≤100</li>
+        <li>Optimal: X=40, Y=60, P=520</li>
+        <li>Machine A: slack=40 → non-binding → shadow price=0</li>
+        <li>Machine B: binding → shadow price=2</li>
+        <li>Machine C: binding → shadow price=2</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>🎯 OR Solving Methods</h3>
+      <ul>
+        <li><strong>Analytical methods</strong></li>
+        <li><strong>Iterative methods</strong> (Simplex)</li>
+        <li><strong>Simulation methods</strong></li>
+        <li>Graphical: only for 2 decision variables</li>
+        <li>Simplex: works for any number of variables</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Cheat Sheet -->
+  <div class="cheatsheet mt">
+    <h2 style="color:var(--amber);margin-bottom:16px">⚡ A+ Cheat Sheet — Memorize These Exact Definitions</h2>
+    <div class="cheat-row"><div class="cheat-term">Operations Research</div><div class="cheat-def">Application of scientific methods, techniques & tools to find the <em>optimal decision</em></div></div>
+    <div class="cheat-row"><div class="cheat-term">LP Definition</div><div class="cheat-def">Mathematical method to maximize or minimize a <em>linear objective function</em> subject to <em>linear constraints</em> and non-negativity restrictions</div></div>
+    <div class="cheat-row"><div class="cheat-term">Decision Variables</div><div class="cheat-def">Unknown quantities (x₁, x₂...) we want to determine — the choices we control</div></div>
+    <div class="cheat-row"><div class="cheat-term">Objective Function</div><div class="cheat-def">The quantity to be maximized or minimized (profit, cost, etc.)</div></div>
+    <div class="cheat-row"><div class="cheat-term">Feasible Solution</div><div class="cheat-def">A solution that satisfies ALL constraints simultaneously</div></div>
+    <div class="cheat-row"><div class="cheat-term">Optimal Solution</div><div class="cheat-def">The BEST feasible solution — occurs at a <em>corner (extreme) point</em> of the feasible region</div></div>
+    <div class="cheat-row"><div class="cheat-term">Binding Constraint</div><div class="cheat-def">Satisfied as EQUALITY at optimal solution (LHS = RHS, slack = 0)</div></div>
+    <div class="cheat-row"><div class="cheat-term">Shadow Price</div><div class="cheat-def">Change in objective function per unit increase in the RHS of a BINDING constraint (within range of feasibility)</div></div>
+    <div class="cheat-row"><div class="cheat-term">Range of Optimality</div><div class="cheat-def">Range of <em>objective function coefficients</em> for which the current optimal BASIS remains unchanged</div></div>
+    <div class="cheat-row"><div class="cheat-term">Range of Feasibility</div><div class="cheat-def">Range of <em>RHS values</em> for which the current shadow price remains valid</div></div>
+    <div class="cheat-row"><div class="cheat-term">Reduced Cost</div><div class="cheat-def">Amount by which a variable's objective coefficient must improve before it enters the optimal solution</div></div>
+  </div>
+
+  <!-- Exam Traps -->
+  <div class="mt">
+    <h2>🪤 Common Exam Traps — Don't Fall!</h2>
+    <div class="grid-2 mt" style="margin-top:12px">
+      <div class="trap-card">
+        <h4>🚨 Trap #1 — Optimal Inside Feasible Region</h4>
+        <p>The optimal solution is NOT "any point inside" — it's at a <strong>corner point on the boundary</strong>.</p>
+      </div>
+      <div class="trap-card">
+        <h4>🚨 Trap #2 — Mixing Up Optimality & Feasibility</h4>
+        <p><strong>Optimality</strong> = objective coefficients. <strong>Feasibility</strong> = RHS values. Never swap these!</p>
+      </div>
+      <div class="trap-card">
+        <h4>🚨 Trap #3 — Non-binding Shadow Price</h4>
+        <p>Non-binding constraints always have shadow price = <strong>0</strong> (NOT positive). Only binding = positive.</p>
+      </div>
+      <div class="trap-card">
+        <h4>🚨 Trap #4 — Forgetting Non-negativity</h4>
+        <p>Always include x₁, x₂ ≥ 0. Forgetting these can give wrong feasible region.</p>
+      </div>
+      <div class="trap-card">
+        <h4>🚨 Trap #5 — Unbounded = Infeasible?</h4>
+        <p><strong>FALSE.</strong> Unbounded means Z → ∞, but a feasible region EXISTS. Infeasible = no feasible region at all.</p>
+      </div>
+      <div class="trap-card">
+        <h4>🚨 Trap #6 — Beyond Range → Shadow Price Still Valid?</h4>
+        <p><strong>FALSE.</strong> If RHS changes beyond range of feasibility, the shadow price is NO longer valid. New basis needed.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════ FLASHCARDS ══════════════════════════ -->
+<section class="section" id="flashcards">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+    <h2>🃏 Flashcards</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" onclick="shuffleCards()">🔀 Shuffle</button>
+      <button class="btn btn-outline btn-sm" onclick="resetCards()">↺ Reset</button>
+    </div>
+  </div>
+  <div class="fc-progress" id="fcProgress">Card 1 of 30 — Click to flip</div>
+
+  <div class="fc-scene" onclick="flipCard()">
+    <div class="fc-card" id="fcCard">
+      <div class="fc-front">
+        <div class="fc-label">TERM / CONCEPT</div>
+        <h2 id="fcFront"></h2>
+        <p style="font-size:12px;color:var(--text3);margin-top:16px">👆 Tap to reveal definition</p>
+      </div>
+      <div class="fc-back">
+        <div class="fc-label">DEFINITION</div>
+        <p id="fcBack"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button class="btn btn-outline btn-sm" onclick="prevCard()">← Prev</button>
+    <span id="fcNavLabel">1 / 30</span>
+    <button class="btn btn-outline btn-sm" onclick="nextCard()">Next →</button>
+  </div>
+  <div class="fc-status-btns">
+    <button class="btn btn-sm" style="background:rgba(251,113,133,0.15);border:1px solid var(--rose);color:var(--rose)" onclick="markCard('review')">🔁 Review Again</button>
+    <button class="btn btn-sm" style="background:rgba(52,211,153,0.15);border:1px solid var(--emerald);color:var(--emerald)" onclick="markCard('known')">✅ I Know This</button>
+  </div>
+  <div id="fcReviewList" style="margin-top:20px;display:none">
+    <h3 style="color:var(--rose);margin-bottom:12px">🔁 Cards Marked for Review</h3>
+    <div id="fcReviewItems" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ MCQ ══════════════════════════ -->
+<section class="section" id="mcq">
+  <div id="mcqSetup">
+    <h2>❓ MCQ Practice Bank</h2>
+    <div class="mcq-toolbar">
+      <select class="select-styled" id="topicFilter" onchange="filterQuestions()">
+        <option value="all">All Topics (160 Questions)</option>
+        <option value="OR Intro">OR Introduction</option>
+        <option value="LP Formulation">LP Formulation</option>
+        <option value="Graphical">Graphical Solution</option>
+        <option value="Special Cases">Special Cases</option>
+        <option value="Sensitivity">Sensitivity Analysis</option>
+        <option value="Binding">Binding Constraints</option>
+        <option value="Applied">Applied Problems</option>
+      </select>
+      <button class="btn btn-outline btn-sm" onclick="shuffleMCQ()">🔀 Shuffle</button>
+      <button class="btn btn-outline btn-sm" onclick="resetMCQ()">↺ Reset All</button>
+    </div>
+    <div class="mcq-stats">
+      <div class="stat-box"><div class="n" id="statTotal">0</div><div class="l">Questions</div></div>
+      <div class="stat-box"><div class="n" id="statCorrect" style="color:var(--emerald)">0</div><div class="l">Correct</div></div>
+      <div class="stat-box"><div class="n" id="statWrong" style="color:var(--rose)">0</div><div class="l">Wrong</div></div>
+      <div class="stat-box"><div class="n" id="statPct" style="color:var(--amber)">0%</div><div class="l">Score</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="mcqProgress" style="width:0%"></div></div>
+    <div id="mcqContainer"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ TRUE/FALSE ══════════════════════════ -->
+<section class="section" id="tf">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+    <h2>✅ True / False Quiz</h2>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="stat-box" style="padding:8px 16px"><div class="n" id="tfScore" style="font-size:18px">0/0</div><div class="l">Score</div></div>
+      <button class="btn btn-outline btn-sm" onclick="resetTF()">↺ Reset</button>
+    </div>
+  </div>
+  <div id="tfContainer"></div>
+</section>
+
+<!-- ══════════════════════════ EXAM MODE ══════════════════════════ -->
+<section class="section" id="exam">
+  <div id="examStart" class="exam-start">
+    <div style="font-size:48px;margin-bottom:12px">🎯</div>
+    <h2>Exam Simulation Mode</h2>
+    <p>Test yourself under real exam conditions.<br>Choose your question count, then start the timer!</p>
+    <div class="exam-setup">
+      <div class="exam-opt selected" onclick="selectExamCount(this,20)"><div class="n">20</div><div class="l">Quick Test</div></div>
+      <div class="exam-opt" onclick="selectExamCount(this,30)"><div class="n">30</div><div class="l">Mid Test</div></div>
+      <div class="exam-opt" onclick="selectExamCount(this,50)"><div class="n">50</div><div class="l">Full Exam</div></div>
+    </div>
+    <button class="btn btn-cyan" onclick="startExam()" style="font-size:16px;padding:14px 36px">🚀 Start Exam</button>
+  </div>
+  <div id="examMode" style="display:none">
+    <div class="exam-header">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="stat-box" style="padding:8px 16px"><div class="n" id="examCurrent" style="font-size:16px">1/50</div><div class="l">Question</div></div>
+        <div class="stat-box" style="padding:8px 16px"><div class="n" id="examScore" style="font-size:16px;color:var(--emerald)">0</div><div class="l">Correct</div></div>
+      </div>
+      <div class="exam-timer" id="examTimer">⏱ 60:00</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="examProgress" style="width:0%"></div></div>
+    <div id="examContainer"></div>
+    <div class="mcq-nav" style="margin-top:16px">
+      <span></span>
+      <button class="btn btn-amber" onclick="submitExam()">🏁 Submit Exam</button>
+    </div>
+  </div>
+  <div id="examResults" style="display:none">
+    <div class="exam-results">
+      <div class="score-circle" id="scoreCircle"><div class="score-num" id="finalScore">0%</div></div>
+      <div class="grade-badge" id="gradeBadge"></div>
+      <p id="gradeMsg" style="color:var(--text2);font-size:15px;margin-bottom:16px"></p>
+      <div class="results-breakdown">
+        <div class="stat-box"><div class="n" id="resCorrect" style="color:var(--emerald)">0</div><div class="l">Correct ✓</div></div>
+        <div class="stat-box"><div class="n" id="resWrong" style="color:var(--rose)">0</div><div class="l">Wrong ✗</div></div>
+        <div class="stat-box"><div class="n" id="resTotal">0</div><div class="l">Total</div></div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-cyan" onclick="retakeExam()">🔄 Retake</button>
+        <button class="btn btn-outline" onclick="reviewExam()">📋 Review Answers</button>
+      </div>
+    </div>
+    <div id="examReview" style="margin-top:20px;display:none"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// TAB NAVIGATION
+// ══════════════════════════════════════════════════════════════
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════════════════════════
+// FLASHCARD DATA (30 cards)
+// ══════════════════════════════════════════════════════════════
+const flashcards = [
+  {front:"Operations Research (OR)", back:"The application of <span class='fc-highlight'>scientific methods, techniques & tools</span> to obtain the <span class='fc-highlight'>optimal decision</span> or best solution to a problem."},
+  {front:"OR Model", back:"A <span class='fc-highlight'>simplified representation</span> of a real-life system that concentrates on identifying the <span class='fc-highlight'>variables and the relationships</span> governing them."},
+  {front:"OR Procedure Steps", back:"<span class='fc-highlight'>(1)</span> Identify the problem → <span class='fc-highlight'>(2)</span> Construct a model → <span class='fc-highlight'>(3)</span> Derive solutions → <span class='fc-highlight'>(4)</span> Implement the optimal decision"},
+  {front:"OR Solving Methods", back:"Three types: <span class='fc-highlight'>Analytical methods</span>, <span class='fc-highlight'>Iterative methods</span> (like Simplex), and <span class='fc-highlight'>Simulation methods</span>."},
+  {front:"Linear Programming (LP)", back:"A mathematical method to <span class='fc-highlight'>maximize or minimize a linear objective function</span> subject to <span class='fc-highlight'>linear constraints</span> and <span class='fc-highlight'>non-negativity conditions</span>."},
+  {front:"Decision Variables", back:"The <span class='fc-highlight'>unknown quantities</span> we want to determine (x₁, x₂, ...). They represent the choices we control — e.g., how many units to produce."},
+  {front:"Objective Function", back:"The mathematical expression that <span class='fc-highlight'>defines the goal</span> — either Maximize Z = c₁x₁ + c₂x₂ (profit) or Minimize Z = c₁x₁ + c₂x₂ (cost)."},
+  {front:"Constraints", back:"The <span class='fc-highlight'>limitations or restrictions</span> of the problem — written as linear inequalities (≤, ≥) or equalities (=). Represent resource limits."},
+  {front:"Non-negativity Constraints", back:"x₁, x₂ ≥ 0 — Decision variables <span class='fc-highlight'>cannot be negative</span>. You can't produce -3 chairs! These are mandatory in every LP."},
+  {front:"Feasible Solution", back:"A solution that <span class='fc-highlight'>satisfies ALL constraints simultaneously</span>, including non-negativity. It is a 'legal' answer."},
+  {front:"Feasible Region", back:"The <span class='fc-highlight'>set of ALL feasible solutions</span> — the area formed by the intersection of all constraint boundaries where all constraints are satisfied."},
+  {front:"Optimal Solution", back:"The <span class='fc-highlight'>best feasible solution</span> — gives the largest Z (maximization) or smallest Z (minimization). Always occurs at a <span class='fc-highlight'>corner point</span>."},
+  {front:"Corner / Extreme Point", back:"A vertex of the feasible region polygon. The <span class='fc-highlight'>optimal solution always occurs here</span> (Fundamental Theorem of LP). Found by solving pairs of constraint equations simultaneously."},
+  {front:"Graphical Solution Method", back:"Used ONLY when the LP has <span class='fc-highlight'>exactly two decision variables</span>. Steps: Convert inequalities → plot lines → find feasible side → find corner points → evaluate Z → choose best."},
+  {front:"Slack Variable", back:"Added to <span class='fc-highlight'>≤ constraints</span> to convert to equality: x₁+x₂ ≤ 8 becomes x₁+x₂+s = 8. Slack = <span class='fc-highlight'>leftover/unused capacity</span>. Always s ≥ 0."},
+  {front:"Surplus Variable", back:"Subtracted from <span class='fc-highlight'>≥ constraints</span>: x₁+x₂ ≥ 8 becomes x₁+x₂−s = 8. Surplus = <span class='fc-highlight'>amount exceeding the minimum</span>. Always s ≥ 0."},
+  {front:"Binding Constraint", back:"A constraint satisfied as an <span class='fc-highlight'>equality at the optimal solution</span> (LHS = RHS, slack = 0). Binding constraints <span class='fc-highlight'>determine the optimal corner point</span> and have positive shadow price."},
+  {front:"Non-binding Constraint", back:"Has <span class='fc-highlight'>slack or surplus > 0</span> at the optimal solution. Does NOT limit the optimal point. Shadow price = <span class='fc-highlight'>0</span> (adding resources won't improve objective)."},
+  {front:"Sensitivity Analysis", back:"Also called <span class='fc-highlight'>post-optimality analysis</span>. Examines the impact of changes in <span class='fc-highlight'>objective coefficients</span> and <span class='fc-highlight'>RHS values</span> on the optimal solution. Helps make robust decisions."},
+  {front:"Shadow Price", back:"The change in the <span class='fc-highlight'>objective function value</span> per <span class='fc-highlight'>one unit increase in the RHS</span> of a binding constraint, within the range of feasibility. Non-binding constraints have shadow price = 0."},
+  {front:"Reduced Cost", back:"The amount by which a variable's <span class='fc-highlight'>objective coefficient must improve</span> before that variable would enter the optimal solution. For basic variables in solution, reduced cost = <span class='fc-highlight'>0</span>."},
+  {front:"Range of Optimality", back:"Applies to <span class='fc-highlight'>objective function coefficients</span>. The range within which the coefficient can change while the <span class='fc-highlight'>current optimal basis (solution) remains optimal</span>."},
+  {front:"Range of Feasibility", back:"Applies to <span class='fc-highlight'>RHS values of constraints</span>. The range within which the RHS can change while the <span class='fc-highlight'>current shadow price remains valid</span>."},
+  {front:"KEY DIFFERENCE: Optimality vs Feasibility", back:"<span class='fc-highlight'>Range of Optimality</span> → deals with OBJECTIVE COEFFICIENTS (profits/costs)<br><br><span class='fc-highlight'>Range of Feasibility</span> → deals with RHS VALUES (resource amounts)"},
+  {front:"Infeasible LP", back:"No point exists that satisfies <span class='fc-highlight'>all constraints simultaneously</span>. The feasible region is <span class='fc-highlight'>empty</span>. Example: x₁+x₂ ≤ 8 AND 7x₁+6x₂ ≥ 63 contradict each other."},
+  {front:"Unbounded LP", back:"The objective function value can grow to <span class='fc-highlight'>infinity</span> in the feasible region. Common when: maximizing with all <span class='fc-highlight'>≥ constraints</span>. A feasible region EXISTS but has no upper bound."},
+  {front:"Alternative Optimal Solutions", back:"Multiple optimal solutions exist with the <span class='fc-highlight'>same objective value</span>. Occurs when the <span class='fc-highlight'>objective function line is parallel to a binding constraint boundary</span>. Any convex combination is also optimal."},
+  {front:"LP Formulation Steps", back:"<span class='fc-highlight'>(1)</span> Understand problem → <span class='fc-highlight'>(2)</span> Describe objective → <span class='fc-highlight'>(3)</span> Describe constraints → <span class='fc-highlight'>(4)</span> Write objective in variables → <span class='fc-highlight'>(5)</span> Write constraints in variables"},
+  {front:"Shadow Price Formula Application", back:"If Machine B has shadow price = 2 and its capacity increases by 10 hours:<br>ΔProfit = 10 × 2 = <span class='fc-highlight'>$20 increase</span><br>Valid ONLY within the <span class='fc-highlight'>range of feasibility</span>."},
+  {front:"Case Study Key Results", back:"Max P = 4X + 6Y, s.t. 2X+Y≤180, X+2Y≤160, X+Y≤100<br>Optimal: <span class='fc-highlight'>X=40, Y=60, P=520</span><br>Machine A: non-binding (slack=40, SP=0)<br>Machines B&C: binding (SP=2 each)"},
+];
+
+let fcIndex = 0;
+let fcOrder = [...Array(flashcards.length).keys()];
+let fcReview = new Set();
+let fcKnown = new Set();
+
+function renderCard() {
+  const card = flashcards[fcOrder[fcIndex]];
+  document.getElementById('fcCard').classList.remove('flipped');
+  setTimeout(()=>{
+    document.getElementById('fcFront').textContent = card.front;
+    document.getElementById('fcBack').innerHTML = card.back;
+    document.getElementById('fcProgress').textContent = `Card ${fcIndex+1} of ${fcOrder.length} — Click to flip`;
+    document.getElementById('fcNavLabel').textContent = `${fcIndex+1} / ${fcOrder.length}`;
+  },150);
+}
+function flipCard(){document.getElementById('fcCard').classList.toggle('flipped')}
+function nextCard(){if(fcIndex<fcOrder.length-1){fcIndex++;renderCard()}}
+function prevCard(){if(fcIndex>0){fcIndex--;renderCard()}}
+function shuffleCards(){
+  for(let i=fcOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcOrder[i],fcOrder[j]]=[fcOrder[j],fcOrder[i]];}
+  fcIndex=0;renderCard();
+}
+function resetCards(){fcOrder=[...Array(flashcards.length).keys()];fcIndex=0;fcReview.clear();fcKnown.clear();renderCard();updateReviewList();}
+function markCard(status){
+  const idx=fcOrder[fcIndex];
+  if(status==='review'){fcReview.add(idx);fcKnown.delete(idx);}
+  else{fcKnown.add(idx);fcReview.delete(idx);}
+  updateReviewList();
+  nextCard();
+}
+function updateReviewList(){
+  const el=document.getElementById('fcReviewList');
+  const items=document.getElementById('fcReviewItems');
+  if(fcReview.size===0){el.style.display='none';return;}
+  el.style.display='block';
+  items.innerHTML='';
+  fcReview.forEach(i=>{
+    const btn=document.createElement('button');
+    btn.className='fc-topic-btn active';
+    btn.textContent=flashcards[i].front.substring(0,30)+(flashcards[i].front.length>30?'...':'');
+    btn.onclick=()=>{fcIndex=fcOrder.indexOf(i);if(fcIndex<0){fcOrder.push(i);fcIndex=fcOrder.length-1;}renderCard();}
+    items.appendChild(btn);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// MCQ QUESTION BANK (160 questions, balanced A/B/C/D = 40 each)
+// Format: [question, optA, optB, optC, optD, correctIndex(0=A,1=B,2=C,3=D), topic, explanation]
+// ══════════════════════════════════════════════════════════════
+const questions = [
+// ── OR INTRO (Q1-Q20) ──
+["What does OR stand for in management science?","Operations Research","Optimal Resource","Ordered Results","Objective Reasoning",0,"OR Intro","OR = Operations Research — the application of scientific methods to find optimal decisions."],
+["Which best describes Operations Research?","A financial accounting method","Application of scientific methods to obtain optimal decisions","A management philosophy","A qualitative decision-making approach",1,"OR Intro","OR uses quantitative, scientific approaches to find the best (optimal) solution to a problem."],
+["The primary goal of OR is to:","Increase company size","Reduce employee count","Find the optimal solution to a problem","Eliminate all constraints",2,"OR Intro","OR aims to identify the best possible decision/solution using scientific methods and mathematical models."],
+["An OR model is best defined as:","A physical prototype","A computer game","An exact copy of reality","A simplified representation of a real-life system",3,"OR Intro","An OR model simplifies the real system, focusing on key variables and relationships."],
+["The first step in the OR procedure is to:","Identify the problem","Build the model","Derive solutions","Implement decisions",0,"OR Intro","Step 1 in the OR procedure: Identify the problem. Then build model, derive solutions, implement."],
+["Which three solving methods are listed in OR?","Random, Iterative, Simulation","Analytical, Iterative, Simulation","Statistical, Analytical, Optimization","Iterative, Statistical, Probabilistic",1,"OR Intro","The three OR solving methods are: Analytical, Iterative (e.g., Simplex), and Simulation methods."],
+["The second step of the OR procedure involves:","Identifying the problem","Deriving solutions","Constructing a model that resembles the real world","Implementing the decision",2,"OR Intro","Step 2: Construct a model that resembles the real world and its variables."],
+["OR is applied to business problems such as:","Interior decoration","Sports coaching","Music production","Production scheduling",3,"OR Intro","OR is used in production scheduling, inventory control, forecasting, budgeting, transportation, etc."],
+["In OR, the term 'optimal decision' means:","The best possible solution","Any feasible solution","The first solution found","The most complex solution",0,"OR Intro","Optimal = the best possible answer — maximum profit, minimum cost, etc."],
+["The OR procedure diagram shows which three elements?","Supply, Demand, Market","Actual situation, Model, Decision making","Variables, Constraints, Objectives","Input, Process, Output",1,"OR Intro","The OR cycle: Actual situation → (translate) → Model → (develop mathematical solution) → Decision making → (decision back to) Actual situation."],
+["OR concentrates on:","Maximizing profits only","Physical construction of systems","Identifying variables and the relationships governing them","Eliminating all constraints",2,"OR Intro","OR models concentrate on identifying the key variables and the mathematical relationships between them."],
+["Which step comes LAST in the OR procedure?","Identify the problem","Construct the model","Derive solutions","Implement the optimal decision",3,"OR Intro","Step 4 (final): Implement the optimal decision in the real system."],
+["OR methods are primarily:","Scientific and quantitative","Artistic and subjective","Random and trial-based","Political and diplomatic",0,"OR Intro","OR is scientific and quantitative — it uses structured mathematical approaches, not guesswork."],
+["The objective of building an OR model is to:","Replace real-life systems","Develop a mathematical solution","Eliminate decision-making","Simplify human resources",1,"OR Intro","The model is built to develop a mathematical solution that can be translated into a real decision."],
+["Which of the following is an OR application?","Writing novels","Designing clothing","Transportation planning","Painting artwork",2,"OR Intro","Transportation planning (optimizing routes, costs, assignments) is a classic OR application."],
+["An OR model is a representation of:","Perfect reality","Financial statements","Qualitative assessments","A real-life system, simplified",3,"OR Intro","OR models simplify reality to capture the essential variables and relationships for analysis."],
+["The iterative method in OR involves:","Repeated steps to progressively improve the solution","A single-step calculation","Random trial and error","Graphical plotting only",0,"OR Intro","Iterative methods (like Simplex) use repeated steps, improving the solution at each iteration."],
+["In OR, 'scientific methods' refer to:","Laboratory experiments only","Structured, quantitative approaches","Informal observations","Verbal descriptions",1,"OR Intro","Scientific methods in OR means structured, quantitative, systematic approaches — not informal guessing."],
+["Which statement best describes an OR model?","It is always a physical object","It never includes variables","It simplifies reality to identify key variables and relationships","It must be solved by computer only",2,"OR Intro","OR models abstract and simplify the real-world problem to make it mathematically tractable."],
+["OR can be used to help with:","Random guessing","Emotional decisions","Physical construction only","Optimal resource allocation",3,"OR Intro","OR is specifically designed for optimal resource allocation — getting the most from limited resources."],
+// ── LP FORMULATION (Q21-Q45) ──
+["Linear Programming (LP) is used to:","Maximize or minimize a linear objective function","Solve non-linear equations","Handle only maximization problems","Eliminate all constraints",0,"LP Formulation","LP maximizes OR minimizes a linear objective function subject to linear constraints — both max and min."],
+["Decision variables in LP represent:","The constraints of the problem","The unknown quantities to be determined","The objective function coefficients","The shadow prices",1,"LP Formulation","Decision variables (x₁, x₂...) are the unknowns — the choices we control (how much to produce, etc.)."],
+["The objective function in LP is used to:","Define the feasible region","List the constraints","Maximize or minimize a quantity","Determine shadow prices",2,"LP Formulation","The objective function defines the goal: maximize profit or minimize cost — it's what we optimize."],
+["Non-negativity constraints in LP mean:","All coefficients must be positive","The objective value must be positive","Constraints must be ≥ type","Decision variables cannot be negative",3,"LP Formulation","Non-negativity: x₁, x₂ ≥ 0. You can't produce a negative number of products!"],
+["LP requires that both the objective function and constraints are:","Linear","Quadratic","Exponential","Non-linear",0,"LP Formulation","'Linear' Programming: both the objective function AND constraints must be linear (straight-line) equations."],
+["The first step in formulating an LP problem is:","Write the objective function","Identify the decision variables","Define the constraints","Apply the simplex method",1,"LP Formulation","Step 1 of LP formulation: Identify the decision variables (what are we choosing?)."],
+["In LP, constraints represent:","The goal of the problem","The decision variables","The limitations or restrictions","The optimal solution",2,"LP Formulation","Constraints are the limitations — resource limits (machine hours, materials, budget, etc.)."],
+["A feasible solution in LP is one that:","Maximizes the objective function","Minimizes the objective function","Violates at least one constraint","Satisfies all constraints",3,"LP Formulation","Feasible = legal. A feasible solution satisfies ALL constraints including non-negativity."],
+["The feasible region in LP is:","The set of all solutions satisfying all constraints","The set of optimal solutions only","The region where the objective function is maximized","The area outside all constraints",0,"LP Formulation","The feasible region = every point satisfying ALL constraints simultaneously — the 'legal zone'."],
+["Which symbol represents a 'less than or equal to' constraint?","≥","≤","=","≠",1,"LP Formulation","≤ means 'at most' — a resource cannot be used more than what's available."],
+["In LP, an optimal solution:","Violates at least one constraint","Is located strictly inside the feasible region (not on boundary)","Is the best feasible solution","Always occurs at the origin",2,"LP Formulation","The optimal solution is the best among all feasible solutions — maximum Z for max, minimum Z for min."],
+["A slack variable is added to which type of constraint?","≥ constraints","= constraints","Non-negativity constraints","≤ constraints",3,"LP Formulation","Slack variable goes with ≤ constraints: x₁+x₂ ≤ 8 becomes x₁+x₂+s = 8. Slack = unused capacity."],
+["A surplus variable is used with which type of constraint?","≥ constraints","≤ constraints","Non-negativity constraints","= constraints",0,"LP Formulation","Surplus variable goes with ≥ constraints: x₁+x₂ ≥ 8 becomes x₁+x₂−s = 8. Surplus = excess above minimum."],
+["Standard form of an LP requires constraints to be written as:","Inequalities","Equalities","Non-linear functions","Proportions",1,"LP Formulation","Standard form: all constraints are equalities (using slack/surplus/artificial variables) and all variables ≥ 0."],
+["Slack in an LP solution represents:","The constraint is violated","The objective is maximized","Leftover/unused capacity","The variable is at its maximum",2,"LP Formulation","Slack = how much of a ≤ resource is left unused. If slack > 0, the constraint is non-binding."],
+["In Max Z = 3x₁ + 4x₂, the coefficients 3 and 4 represent:","Constraint limits","Decision variables","Slack variables","Objective function coefficients (profit per unit)",3,"LP Formulation","3 and 4 are the objective coefficients — the profit contribution per unit of x₁ and x₂ respectively."],
+["Which of the following is a component of an LP model?","Decision variables","Shadow prices (only in sensitivity analysis, not formulation)","Sensitivity ranges","Corner point calculations",0,"LP Formulation","The 3 components of an LP model: Decision variables, Objective function, and Constraints (+ non-negativity)."],
+["When formulating LP, 'describe the objective' means:","List all constraints","Define what you want to maximize or minimize","Find the decision variables","Calculate corner points",1,"LP Formulation","Describing the objective means specifying the goal — maximize profit, minimize cost, etc."],
+["If a manufacturer wants to minimize total cost, the objective function should be:","Have only ≥ constraints","Include slack variables","Written as: Minimize Z = (cost expression)","Always include an artificial variable",2,"LP Formulation","For minimization problems, the objective is: Minimize Z = c₁x₁ + c₂x₂, subject to constraints."],
+["The solution x₁=0, x₂=0 (origin) is called:","The optimal solution","The only feasible solution","An infeasible solution","The trivial/origin solution (often a corner point)",3,"LP Formulation","The origin (0,0) is often a corner point of the feasible region and satisfies non-negativity constraints."],
+["In LP formulation, 'model the constraints' means:","Write the resource limitations as mathematical inequalities","Calculate the optimal Z value","Plot the feasible region","Find corner points",0,"LP Formulation","Modeling constraints = translating word-problem resource limits into mathematical inequality expressions."],
+["Non-negativity constraints state that:","All profits must be positive","Decision variables must be ≥ 0","All constraints must be ≥ type","The objective function must be positive",1,"LP Formulation","Non-negativity: x₁, x₂ ≥ 0. Variables represent physical quantities that can't be negative."],
+["In the constraint 4x₁ + 2x₂ ≤ 80, the value 80 is called the:","Objective coefficient","Slack variable","Right-hand side (RHS) value","Decision variable",2,"LP Formulation","80 is the RHS (Right-Hand Side) — it represents the available amount of the resource."],
+["Which of the following is an example of an objective function?","x₁ + x₂ ≥ 0","2x₁ + 3x₂ ≤ 30","x₁, x₂ ≥ 0","Max Z = 5x₁ + 6x₂",3,"LP Formulation","An objective function defines Max or Min Z. The others are constraints or non-negativity conditions."],
+["In LP, 'subject to' introduces:","The constraints","The objective function","The decision variables","The optimal solution",0,"LP Formulation","'Subject to' (S.T.) introduces the list of constraints that limit the decision variables."],
+// ── GRAPHICAL METHOD (Q46-Q70) ──
+["The graphical method is used when an LP has:","More than three variables","Exactly two decision variables","Only equality constraints","No feasible region",1,"Graphical","Graphical method is ONLY for 2 decision variables — we can't draw 3D+ feasible regions easily."],
+["The first step in the graphical method is to:","Find corner points","Identify the optimal solution","Convert inequalities to equations","Calculate shadow prices",2,"Graphical","Step 1: Transform constraints from inequalities to equations (so we can draw the lines)."],
+["To plot the line 2x₁ + 3x₂ = 30, the best approach is to:","Use only the y-intercept","Use only the x-intercept","Use the objective function coefficients","Find two intercept points and connect them",3,"Graphical","Find x-intercept (set x₂=0: x₁=15) and y-intercept (set x₁=0: x₂=10), then draw the line."],
+["After plotting constraints, you determine the feasible side by:","Testing a point (usually origin) in the original inequality","Choosing the side with higher values","Using the objective function direction","Always choosing the side below the line",0,"Graphical","Test (0,0): if 0+0 ≤ 30 ✓, then (0,0) side is feasible. If it doesn't satisfy, choose the other side."],
+["The feasible region is:","The area satisfying at least one constraint","The common area satisfying ALL constraints","The area outside all constraints","The area only below all constraint lines",1,"Graphical","Feasible region = the intersection of all feasible half-planes — where EVERY constraint is satisfied."],
+["After finding the feasible region, the next step is to:","Calculate the shadow price","Convert back to inequalities","Find the corner points","Increase the RHS values",2,"Graphical","Step 5: Find the corner points of the feasible region to evaluate the objective function."],
+["Corner points in the graphical method are found by:","Using the objective function only","Plugging in random values","Finding midpoints of constraint lines","Solving pairs of constraint equations simultaneously",3,"Graphical","Corner points occur at intersections of constraint boundary lines — solve simultaneously to find coordinates."],
+["To find the optimal solution in maximization, you should:","Choose the corner point with the highest Z value","Choose the corner point with the lowest Z value","Choose any point inside the feasible region","Choose the midpoint of the feasible region",0,"Graphical","Maximization: evaluate Z at all corners → choose the HIGHEST Z value. That corner is optimal."],
+["To find the optimal solution in minimization, you should:","Choose the corner point with the highest Z value","Choose the corner point with the lowest Z value","Choose any point inside the feasible region","Choose the corner farthest from the origin",1,"Graphical","Minimization: evaluate Z at all corners → choose the LOWEST Z value. That corner is optimal."],
+["The Fundamental Theorem of LP states that the optimal solution:","Always occurs at the origin","Can occur anywhere in the feasible region","Occurs at a corner (extreme) point of the feasible region","Always occurs at the intersection of all constraints",2,"Graphical","The Fundamental Theorem: if an optimal solution exists, it occurs at a corner (extreme) point."],
+["How many steps are in the graphical solution method (as per the lecture notes)?","4 steps","5 steps","6 steps","7 steps",3,"Graphical","7 steps: (1)Convert to equations (2)Plot lines (3)Decide feasible side (4)Find common region (5)Find corners (6)Substitute into Z (7)Choose optimal."],
+["The non-negativity constraint x₁, x₂ ≥ 0 restricts the feasible region to:","The entire xy-plane","All quadrants equally","Only the first quadrant (x₁≥0 and x₂≥0)","Only the x-axis",0,"Graphical","Non-negativity restricts solutions to the first quadrant (both axes positive) and on the axes."],
+["If test point (0,0) does NOT satisfy a constraint inequality, the feasible side is:","The side containing (0,0)","Opposite to (0,0) — the other side of the line","Above the constraint line always","Below the constraint line always",1,"Graphical","If (0,0) fails the test, the feasible half-plane is on the OPPOSITE side of the constraint line."],
+["The x-intercept of the line 2x₁ + 4x₂ = 40 is:","(0, 40)","(0, 10)","(20, 0)","(10, 0)",2,"Graphical","Set x₂=0: 2x₁=40, x₁=20. So x-intercept is (20, 0)."],
+["The y-intercept of the line 3x₁ + 6x₂ = 30 is:","(10, 0)","(0, 10)","(5, 0)","(0, 5)",3,"Graphical","Set x₁=0: 6x₂=30, x₂=5. So y-intercept is (0, 5)."],
+["Which is a correct statement about corner points?","They are located at the boundary of the feasible region","They are always strictly inside the feasible region","They are never optimal solutions","They can only be found using the simplex method",0,"Graphical","Corner points are ON the boundary — at intersections of constraint lines forming the feasible region."],
+["When the objective function is parallel to a binding constraint boundary in maximization:","The problem is infeasible","Alternative optimal solutions exist along that entire boundary segment","The problem is unbounded","There is always a unique optimal solution",1,"Graphical","Parallel objective + boundary = infinite optimal points along that boundary = Alternative Optimal Solutions."],
+["The graphical method CANNOT be used when:","The problem has two variables","The feasible region is bounded","The problem has more than two decision variables","The objective is minimization",2,"Graphical","Graphical method requires exactly 2 variables. More variables = use Simplex or other algebraic methods."],
+["In solving Max P = 3x₁ + 2x₂ s.t. x₁+2x₂≤10, 2x₁+3x₂≤6, x₁,x₂≥0, one corner is the origin:","(10, 0)","(0, 2)","(3, 0)","(0, 0)",3,"Graphical","The origin (0,0) always satisfies all ≤ constraints and is usually a corner of the feasible region."],
+["The step 'decide which side of the line is feasible' involves:","Substituting a test point into the original inequality","Finding the intersection of two lines","Drawing the objective function","Computing Z at each corner",0,"Graphical","To find the feasible side: pick a test point (usually origin), substitute into the ORIGINAL inequality."],
+["After computing Z at all corner points for maximization:","Choose the smallest Z value","Choose the largest Z value","Choose the first corner computed","Choose the corner nearest to the origin",1,"Graphical","For maximization, the optimal is the LARGEST Z value among all corner point evaluations."],
+["In solving Min Z with ≥ constraints (pushing away from origin), the feasible region is typically:","Below all constraint lines","To the left of all constraint lines","Above/beyond the constraint lines (away from origin)","Inside a small triangle",2,"Graphical","≥ constraints push the feasible region AWAY from the origin — above and to the right of the lines."],
+["The intersection of 2x₁+3x₂=30 and x₁+4x₂=20 can be found by:","Simultaneous equations (substitution or elimination)","The simplex method only","Reading from the graph only","Using the objective function",3,"Graphical","Corner points at intersections: solve the two equations simultaneously to get exact coordinates."],
+["The step 'transform inequalities to equations' in graphical method is done because:","Equations are the final constraints","Equations are needed to draw straight lines on a graph","Inequalities cannot define a feasible region","Equations are easier in simplex method",1,"Graphical","We convert to equations to DRAW the boundary lines on the graph — then shade the feasible side."],
+["The y-intercept of constraint x₁ + 4x₂ ≤ 20 (treated as equality) is:","(20, 0)","(5, 0)","(0, 5)","(0, 20)",2,"Graphical","Set x₁=0: 4x₂=20, x₂=5. y-intercept = (0, 5). x-intercept: set x₂=0: x₁=20 → (20,0)."],
+// ── SPECIAL CASES (Q71-Q90) ──
+["An infeasible LP problem means:","The objective function has no maximum","The feasible region is very large","No point satisfies all constraints simultaneously","There are infinitely many optimal solutions",2,"Special Cases","Infeasible = empty feasible region. No point exists that satisfies ALL constraints at the same time."],
+["An unbounded LP occurs when:","No feasible solution exists","All constraints are equalities","The feasible region is a single point","The objective function can increase/decrease indefinitely in the feasible region",3,"Special Cases","Unbounded: feasible region extends infinitely in the direction of optimization → Z → ∞ (or −∞)."],
+["Alternative optimal solutions exist when:","The objective function is parallel to a binding constraint boundary","The feasible region is empty","The problem is minimization","There are only equality constraints",0,"Special Cases","Alternative optima: when the objective function line is parallel to one side of the feasible polygon → infinite optimal points along that edge."],
+["In the example Min Z = 3x₁+4x₂ with x₁+x₂≤8 AND 7x₁+6x₂≥63 — what is correct?","Optimal solution is Z=24","The constraints cannot be satisfied simultaneously (infeasible)","The problem is unbounded","The optimal solution is at (0,0)",1,"Special Cases","x₁+x₂≤8 means x₁,x₂ can total at most 8. But 7x₁+6x₂≥63 requires a much larger total. Contradiction = infeasible."],
+["Which constraint pair ALWAYS causes infeasibility?","Two ≤ constraints that overlap","One ≤ and one ≥ constraint that overlap slightly","Constraints requiring x₁+x₂ ≤ 8 AND x₁+x₂ ≥ 10 simultaneously","Any minimization with ≥ constraints",2,"Special Cases","x₁+x₂ must be ≤ 8 AND ≥ 10 is impossible — no number can be both ≤ 8 and ≥ 10 simultaneously."],
+["In an unbounded maximization problem:","The minimum value is found at the origin","A feasible solution always exists at (0,0)","The feasible region must be empty","The objective function value can grow without limit",3,"Special Cases","Unbounded max: feasible region exists but extends toward +∞ in the improving direction — Z can grow forever."],
+["In a maximization LP where ALL constraints are ≥ type (except non-negativity), the problem is likely:","Unbounded","Infeasible","Has a unique optimal","Has alternative optima",0,"Special Cases","All ≥ constraints push the feasible region away from origin. With maximization, Z can often grow without bound."],
+["Alternative optimal solutions imply:","The problem is infeasible","Multiple points give the same optimal objective value","The feasible region is empty","The simplex method cannot be applied",1,"Special Cases","Alternative optima = more than one corner (and all points between them) give the same best Z value."],
+["Max Z = x₁+x₂ s.t. 9x₁+6x₂≤54, 10x₁+10x₂≤40, x₁,x₂≥0. The objective Z=x₁+x₂ is parallel to 10x₁+10x₂=40. This is a case of:","Infeasible solution","Unbounded solution","Alternative optimal solutions","No feasible region",2,"Special Cases","The objective Z=x₁+x₂ has the same slope as x₁+x₂=4 (from constraint 2). Parallel → alternative optima."],
+["The feasible region in a correctly formulated LP can be all of these EXCEPT:","A bounded polygon","An unbounded area","A single point","A circular region",3,"Special Cases","Feasible regions are formed by LINEAR constraints = straight lines → polygonal shapes, never circular."],
+["Which special case results from constraints that directly contradict each other?","Infeasible solution","Unbounded solution","Alternative optimal solutions","Degenerate solution",0,"Special Cases","Contradicting constraints = no feasible region = INFEASIBLE. Example: x₁+x₂≤8 AND x₁+x₂≥10."],
+["When the feasible region extends to infinity in the direction of optimization, the result is:","Infeasible solution","Unbounded solution","Alternative optimal solutions","Unique optimal solution",1,"Special Cases","Unbounded: the feasible region has no upper boundary in the direction of maximization (or lower in minimization)."],
+["Max Z = 4x₁+2x₂ s.t. 2x₁+x₂≤8, x₁+2x₂≤8, x₁,x₂≥0. The objective has ratio 4:2=2:1 same as constraint 2x₁+x₂=8 slope. This may produce:","Infeasible","Unbounded","Alternative optimal solutions","No feasible region",2,"Special Cases","When objective function coefficient ratio equals a constraint boundary slope → parallel → alternative optima possible."],
+["A feasible region consisting of a single point means:","The problem is unbounded","The problem is infeasible","Infinitely many optimal solutions","Exactly one feasible and optimal solution",3,"Special Cases","A single point = the constraints are so tight they meet at exactly one point — only one feasible (and optimal) solution."],
+["In a minimization problem where ≥ constraints bound the feasible region into a finite polygon:","A unique optimal minimum exists at a corner","The problem is always unbounded","The problem is infeasible","Alternative optima must exist",0,"Special Cases","A bounded feasible region in minimization → unique optimal minimum at one of the corner points."],
+["Max Z = 5x₁+4x₂ with x₁+x₂≥10 and 4x₁+x₂≥20 (only ≥ constraints). This is likely:","Infeasible","Unbounded","Has a unique optimal at a corner","Has alternative optima",1,"Special Cases","With all ≥ constraints in maximization, the feasible region extends outward indefinitely → unbounded."],
+["Two LP problems have infeasible solutions when:","The objective function is parallel to a constraint","The feasible region is unbounded","The constraints define an empty feasible set","The optimal value is zero",2,"Special Cases","Infeasibility: the intersection of all constraint regions is empty — no point satisfies all simultaneously."],
+["Which is true about alternative optimal solutions?","They always occur in minimization problems","They indicate an infeasible problem","They can only occur with two variables","Any convex combination of optimal corner points is also optimal",3,"Special Cases","Alternative optima: any point on the segment between two optimal corners is also optimal (same Z value)."],
+["In Max Z = 5x₁+2x₂ with x₁+x₂≥10 and 3x₁+2x₂≤6, what is the feasible region?","Empty (infeasible — constraints contradict)","Unbounded","A single point","A polygon",0,"Special Cases","3x₁+2x₂≤6 gives a small region near origin, but x₁+x₂≥10 requires large values. These contradict → infeasible."],
+["If two ≥ constraints push the region away from origin in different directions in minimization:","Always gives empty feasible region","Possibly gives a bounded or unbounded feasible region","Always gives an unbounded region","Always gives exactly one corner",1,"Special Cases","The feasibility depends on specific constraint values. Can be bounded polygon (usual for minimization) or unbounded."],
+// ── SENSITIVITY ANALYSIS (Q91-Q125) ──
+["Sensitivity analysis is also called:","Pre-optimality analysis","Feasibility analysis","Post-optimality analysis","Constraint analysis",2,"Sensitivity","Sensitivity analysis examines AFTER finding the optimal solution — hence 'post-optimality analysis'."],
+["Sensitivity analysis examines changes in:","The number of decision variables only","The feasibility of constraints only","The non-negativity conditions only","Objective function coefficients AND RHS values",3,"Sensitivity","Sensitivity analysis studies: (1) changes in objective coefficients, (2) changes in RHS values of constraints."],
+["The shadow price of a constraint measures:","The change in objective function per unit increase in RHS (within range of feasibility)","The change in decision variables per unit change in RHS","The maximum value of the objective function","The slope of the objective function",0,"Sensitivity","Shadow price = marginal value of a resource = ΔZ per unit ΔRHS (only valid within range of feasibility, only for binding constraints)."],
+["A binding constraint at the optimal solution has:","Shadow price = 0","LHS = RHS (satisfied as equality, no slack)","Always a negative shadow price","Maximum possible slack",1,"Sensitivity","Binding constraint: LHS=RHS, slack/surplus=0. It is 'tight' at the optimal solution and limits the optimum."],
+["The range of optimality applies to:","RHS values of constraints","Shadow prices","Objective function coefficients","Slack variables",2,"Sensitivity","Range of OPTIMALITY → applies to OBJECTIVE FUNCTION coefficients (profits/costs per unit)."],
+["The range of feasibility applies to:","Objective function coefficients","Decision variable values","Reduced costs","RHS values of constraints",3,"Sensitivity","Range of FEASIBILITY → applies to RHS VALUES of constraints (available resources)."],
+["If a profit coefficient changes WITHIN its range of optimality:","The current optimal solution (basis) remains unchanged","The shadow price changes","The feasible region expands","A new optimal basis is required",0,"Sensitivity","Within range of optimality → same basis, same optimal corner. The objective value changes but the solution point doesn't."],
+["If a RHS value changes WITHIN its range of feasibility:","The shadow price becomes invalid","The shadow price remains valid and can be used to calculate ΔZ","The optimal solution changes completely","The problem becomes infeasible",1,"Sensitivity","Within range of feasibility → shadow price still valid. ΔZ = shadow price × ΔRHS."],
+["A non-binding constraint has a shadow price of:","A positive value","A negative value","Zero","Equal to the objective function value",2,"Sensitivity","Non-binding constraint has slack > 0 → shadow price = 0. Adding more of this resource won't improve Z."],
+["Reduced cost represents:","The shadow price of a binding constraint","The change in RHS per unit of profit","The current profit per unit of a variable","How much a variable's objective coefficient must improve for it to enter the solution",3,"Sensitivity","Reduced cost: for a non-basic variable (not in solution), it shows by how much profit must improve to include it."],
+["In the case study Max P=4X+6Y, the optimal solution is:","X=40, Y=60, P=520","X=60, Y=40, P=520","X=40, Y=60, P=480","X=20, Y=80, P=560",0,"Sensitivity","Solving: X+2Y=160 and X+Y=100 simultaneously → X=40, Y=60. P=4(40)+6(60)=160+360=520."],
+["Machine A (2X+Y≤180) has slack=40 at the optimal solution. This means:","It is binding — fully utilized","It is non-binding — 40 units unused capacity","Its shadow price is positive","The RHS should be reduced by 40",1,"Sensitivity","Slack=40 → constraint not tight → non-binding. 40 units of Machine A capacity go unused at the optimum."],
+["Machine B in the case study has shadow price=2, meaning:","Each unit of B produces $2 profit","Machine B has 2 hours of slack","Each additional hour of Machine B capacity increases profit by $2","Machine B's RHS can decrease by 2",2,"Sensitivity","Shadow price=2: each additional unit (hour) of Machine B resource increases the objective by $2."],
+["For variable X: objective coeff=4, allowable increase=2, allowable decrease=1. The range of optimality for X's profit is:","[1, 2]","[4, 6]","[3, 6]","[2, 4]",3,"Sensitivity","Range of optimality = [4−1, 4+2] = [3, 6]. X's profit can vary between $3 and $6 without changing the optimal basis."],
+["If a profit coefficient changes BEYOND its range of optimality:","The current solution remains optimal","A new optimal solution may be required","The feasible region becomes infeasible","The shadow price changes automatically",1,"Sensitivity","Beyond range of optimality → the optimal basis changes → a new optimal solution must be found."],
+["A positive shadow price for a resource in maximization means:","The resource should be reduced","The resource is scarce and valuable (binding) — more of it increases profit","The resource is non-binding","The objective function is minimized",2,"Sensitivity","Positive shadow price → resource is a bottleneck (binding). More of it would increase profit by the shadow price amount."],
+["Machine B's range of feasibility = [120, 200]. If Machine B hours = 160 (current), this means:","Shadow price valid only if hours stay at exactly 160","Machine B can increase to 200 or decrease to 120 while shadow price of $2 remains valid","Shadow price becomes 0 at boundaries","Machine B should always use 120 hours",3,"Sensitivity","Range of feasibility [120,200]: as long as Machine B RHS stays in this range, shadow price=$2 remains valid."],
+["If a variable has a negative reduced cost in maximization:","It should be removed from the model","The variable's coefficient must be increased","The problem is infeasible","The variable is already in the optimal solution (basic variable)",0,"Sensitivity","Negative reduced cost in maximization → the variable IS in the solution (basic). Its coefficient would need to WORSEN to leave."],
+["The critical difference: Range of Optimality vs Range of Feasibility:","Optimality deals with objective coefficients; Feasibility deals with RHS values","Optimality deals with RHS values; Feasibility deals with objective coefficients","Both deal with objective coefficients","Both deal with RHS values",1,"Sensitivity","KEY: Range of OPTIMALITY → objective coefficients. Range of FEASIBILITY → RHS values. Never swap these!"],
+["Shadow price is most useful for:","Finding the feasible region","Making decisions about acquiring additional resources","Calculating the range of optimality","Converting inequality constraints to equations",2,"Sensitivity","Shadow price tells managers: 'How much is one more unit of this resource worth?' → resource acquisition decisions."],
+["In max LP: if a binding constraint's RHS increases by Δb (within range of feasibility), the change in Z is:","Δb × reduced cost","Δb × objective coefficient","Δb × shadow price","Δb × allowable increase",3,"Sensitivity","ΔZ = shadow price × Δb. This is the key formula for using shadow prices within range of feasibility."],
+["Machine A (non-binding, slack=40, shadow price=0) in the case study. Why shadow price=0?","Machine A is the most important resource","Machine A's constraint is binding","Machine A has an allowable decrease of 40","Machine A is non-binding — adding more won't change the optimal",0,"Sensitivity","Non-binding constraint → already has excess capacity (slack=40). More of it won't help. Shadow price=0."],
+["The 'allowable increase' for an objective coefficient tells you:","How much the coefficient can increase while keeping the current optimal basis","How much the RHS can increase","How much the shadow price can increase","How much the feasible region can expand",1,"Sensitivity","Allowable increase = upper limit of range of optimality. Coefficient can increase by this much before basis changes."],
+["If profit per unit of Y increases from $6 to $7 (range of optimality = [4,8]):","A new solution is required since Y's profit changed","The solution X=40, Y=60 remains optimal (7 is within [4,8])","The shadow price changes","The feasible region changes",2,"Sensitivity","$7 is within the range of optimality [4,8] → same optimal basis X=40, Y=60 remains. Only P value changes."],
+["Sensitivity analysis helps managers:","Eliminate all constraints","Replace the simplex method","Make robust decisions under parameter uncertainty","Find the initial feasible solution",3,"Sensitivity","Sensitivity analysis answers 'what if' questions → helps make decisions when parameters (profit, resources) might change."],
+["If the profit coefficient of a variable changes BEYOND its range of optimality:","The current solution remains optimal","The shadow price changes proportionally","The feasible region becomes infeasible","A new optimal solution may be required",0,"Sensitivity","Beyond range of optimality → basis changes → re-solve the LP to find the new optimal solution."],
+["The reduced cost of a basic variable (currently in the optimal solution) is:","Zero","Positive","Negative","Equal to the shadow price",1,"Sensitivity","For any variable IN the optimal solution (basic variable), its reduced cost = 0."],
+["Sensitivity analysis is particularly useful for:","Finding the initial LP formulation","Understanding how parameter changes affect the optimal solution","Converting LP to standard form","Calculating corner points manually",2,"Sensitivity","Post-optimality/sensitivity analysis: studies stability of optimal solution when parameters vary — very useful for managers."],
+["The shadow price for a non-binding constraint is ALWAYS:","The objective coefficient of the constraint","Positive, equal to the slack value","Equal to the reduced cost","Zero",3,"Sensitivity","Non-binding constraint → shadow price = 0. No benefit from adding more of an already-surplus resource."],
+["Machine C (X+Y≤100, shadow price=2, allowable increase=13.333, allowable decrease=20). Range of feasibility:","[80, 113.333]","[100, 113.333]","[80, 100]","[86.667, 120]",0,"Sensitivity","Range of feasibility = [100−20, 100+13.333] = [80, 113.333]. Shadow price=$2 valid in this range."],
+["Shadow price=0 for a resource means:","The resource is completely exhausted","Adding more of this resource will NOT improve the objective","The resource is the most critical","The constraint is always binding",1,"Sensitivity","Shadow price=0 → non-binding constraint. Resource has slack/surplus → more of it brings no benefit."],
+["For variable Y (objective coefficient=6, allowable increase=2, allowable decrease=2), range of optimality is:","[4, 6]","[6, 8]","[4, 8]","[2, 8]",2,"Sensitivity","Range of optimality for Y = [6−2, 6+2] = [4, 8]. Y's profit can be between $4 and $8 with same optimal solution."],
+["'Post-optimality analysis' is another name for:","Graphical solution method","LP formulation","Simplex method","Sensitivity analysis",3,"Sensitivity","Sensitivity analysis = post-optimality analysis. We perform it AFTER finding the optimal solution."],
+["If two constraints are binding at the optimal solution, their shadow prices represent:","The marginal value of each additional unit of each resource","The total profit of each resource","The slack in each constraint","The range of optimality for the objective",0,"Sensitivity","Shadow prices for binding constraints = marginal values = how much each additional unit of that resource is worth."],
+["In sensitivity analysis, if Machine A's capacity goes to 221 (beyond range of feasibility max of 220):","The shadow price still applies","The feasible region becomes empty","A new optimal solution must be found","The objective function doesn't change",1,"Sensitivity","Beyond range of feasibility → shadow price no longer valid → must re-solve LP for new optimal solution."],
+// ── BINDING/NON-BINDING (Q126-Q140) ──
+["A constraint is 'binding' at the optimal solution if:","It has positive slack","LHS equals RHS (satisfied as equality)","Its shadow price is zero","It is a ≤ constraint",1,"Binding","Binding constraint: at the optimal corner, LHS = RHS exactly. No slack or surplus. It's 'tight'."],
+["A non-binding constraint at the optimal solution means:","LHS = RHS","Shadow price is positive","There is slack or surplus (LHS ≠ RHS)","The constraint determines the optimal corner",2,"Binding","Non-binding: at the optimal solution, the constraint is not tight. Slack (for ≤) or surplus (for ≥) > 0."],
+["The shadow price of a non-binding constraint is always:","Positive","Negative","Equal to the reduced cost","Zero",3,"Binding","Non-binding → shadow price = 0. The resource has leftover capacity → more of it won't improve the objective."],
+["Binding constraints are important because:","They determine the location of the optimal corner point","They always have zero shadow price","They can be removed from the problem","They are the cheapest constraints",0,"Binding","Binding constraints are the active boundaries that intersect to form the optimal corner point — they shape the optimum."],
+["If a binding constraint's RHS increases by 1 unit (within range of feasibility):","The objective function doesn't change","The objective function changes by the shadow price amount","The constraint becomes non-binding","The feasible region becomes infeasible",1,"Binding","ΔZ = shadow price × 1 = shadow price amount. This is the whole point of knowing shadow prices."],
+["A constraint with slack = 0 at the optimal solution is:","Non-binding","Always redundant","Binding","Unbounded",2,"Binding","Slack=0 → constraint fully used → tight → BINDING. It's one of the active constraints defining the optimal corner."],
+["Which statement about non-binding constraints is TRUE?","They always have positive shadow prices","They always determine the optimal solution","They must be removed","They have unused capacity (slack > 0 or surplus > 0)",3,"Binding","Non-binding: slack/surplus > 0. The resource is not fully utilized. Shadow price = 0."],
+["Machine A (2X+Y≤180): at X=40, Y=60, LHS=2(40)+60=140. RHS=180. Machine A is:","Non-binding (slack=40, not tight)","Binding (no slack)","Infeasible","Redundant",0,"Binding","LHS=140 < RHS=180 → slack=40 → non-binding. Machine A has 40 hours unused. Shadow price=0."],
+["Machine B (X+2Y≤160): at X=40, Y=60, LHS=40+120=160. RHS=160. Machine B is:","Non-binding","Binding (slack=0, exactly tight)","Unbounded","Infeasible",1,"Binding","LHS=160 = RHS=160 → slack=0 → BINDING. Machine B is fully utilized → positive shadow price."],
+["Which is TRUE about binding constraints?","They always have slack","They are inactive at the optimal solution","They determine the location of the optimal solution","They have no impact on shadow prices",2,"Binding","Binding constraints define which corner of the feasible region is optimal — they are the ACTIVE constraints."],
+["If a non-binding constraint's RHS increases:","The objective function value increases","The shadow price is applied","The constraint becomes binding","The optimal solution remains unchanged",3,"Binding","Non-binding constraint has slack → increasing RHS just creates more slack → no change in optimal solution."],
+["'Slack' in a ≤ constraint equals:","RHS − LHS (the unused capacity)","LHS − RHS","LHS + RHS","RHS / LHS",0,"Binding","Slack = RHS − LHS. For 2X+Y ≤ 180 at (40,60): Slack = 180 − 140 = 40. Positive slack → non-binding."],
+["'Surplus' in a ≥ constraint equals:","RHS − LHS","LHS − RHS (the excess above minimum)","LHS + RHS","RHS / LHS",1,"Binding","Surplus = LHS − RHS. For x₁+x₂ ≥ 10 at (15,0): Surplus = 15 − 10 = 5. Surplus > 0 → non-binding."],
+["If all constraints are non-binding at the optimal solution (slack > 0 for all):","The problem is infeasible","The shadow prices are all positive","This would be unusual — at least some constraints are binding at any corner point","The optimal solution is at the origin",2,"Binding","At a corner point, at least as many constraints must be binding as there are decision variables. All non-binding is impossible."],
+["A constraint with surplus > 0 at the optimal solution in a ≥ constraint is:","Binding","Infeasible","Critical to the optimal solution","Non-binding",3,"Binding","Surplus > 0 → constraint not tight → NOT binding → non-binding. Shadow price = 0."],
+// ── APPLIED PROBLEMS (Q141-Q160) ──
+["In the manufacturer example (2 grinders × 40h, 3 polishers × 60h), total available grinding hours are:","80 hours (2 × 40)","60 hours","40 hours","120 hours",0,"Applied","2 grinders × 40 hours each = 80 total grinding hours available. Shown in slide as '2*40=80h'."],
+["In the manufacturer example, total available polishing hours are:","60 hours","180 hours (3 × 60)","120 hours","80 hours",1,"Applied","3 polishers × 60 hours each = 180 total polishing hours. Shown as '3*60=180h'."],
+["In the manufacturer example (profit: model A=$3, model B=$4), the objective function is:","Min Z = 3x₁ + 4x₂","Max Z = 4x₁ + 2x₂","Max Z = 3x₁ + 4x₂","Min Z = 2x₁ + 5x₂",2,"Applied","Objective: Maximize profit = 3x₁ + 4x₂ where x₁ = units of A (profit $3) and x₂ = units of B (profit $4)."],
+["In the manufacturer example, the grinding constraint (A needs 4h, B needs 2h, total=80h) is:","2x₁ + 5x₂ ≤ 180","4x₁ + 2x₂ ≤ 180","2x₁ + 5x₂ ≤ 80","4x₁ + 2x₂ ≤ 80",3,"Applied","Grinding: 4x₁ + 2x₂ ≤ 80 (model A needs 4h, model B needs 2h, 80h total available)."],
+["In the applied problem (A=$40 profit, B=$30 profit), the correct objective function is:","Maximize Z = 40A + 30B","Minimize Z = 40A + 30B","Maximize Z = 30A + 40B","Minimize Z = 30A + 40B",0,"Applied","We want to MAXIMIZE profit: Max Z = 40A + 30B (profit per unit of A × units produced, etc.)."],
+["The optimal solution for the applied problem (2A+B≤100, A+B≤80) is found by solving simultaneously:","A=10, B=80, Profit=$2,600","A=20, B=60, Profit=$2,600","A=30, B=40, Profit=$2,600","A=50, B=0, Profit=$2,000",1,"Applied","From 2A+B=100 and A+B=80: subtracting gives A=20, then B=60. Profit=40(20)+30(60)=800+1800=$2,600."],
+["The maximum profit in the applied problem is:","$2,400","$2,800","$2,600","$3,200",2,"Applied","Max profit = 40(20) + 30(60) = 800 + 1800 = $2,600. Confirmed by the revision sheet."],
+["The constraint for Machine 2 in the applied problem (each A and B needs 1 hour, 80 hours available) is:","2A + B ≤ 100","A + 2B ≤ 80","2A + 2B ≤ 80","A + B ≤ 80",3,"Applied","Machine 2: each A needs 1h, each B needs 1h, total 80h. So A + B ≤ 80."],
+["When formulating LP from a word problem, the FIRST action is always:","Define the decision variables (what are we choosing?)","Write the objective function","List the constraints","Draw the feasible region",0,"Applied","Step 1 of LP formulation: Identify/define the decision variables. Everything else follows from this."],
+["In Ex 3 (Universal Corporation, profit: A=$50, B=$60), the objective is:","Min Z = 50x₁ + 60x₂","Max Z = 50x₁ + 60x₂","Max Z = 60x₁ + 50x₂","Min Z = 60x₁ + 50x₂",1,"Applied","Maximize profit: Max Z = 50x₁ + 60x₂ where x₁=units of A ($50 profit) and x₂=units of B ($60 profit)."],
+["In Ex 3, Machine 1 constraint (A needs 2h, B needs 1h, available=300h) is:","2x₁ + x₂ ≥ 300","x₁ + 2x₂ ≤ 300","2x₁ + x₂ ≤ 300","x₁ + x₂ ≤ 300",2,"Applied","Machine 1: 2x₁ + x₂ ≤ 300 (A uses 2h, B uses 1h, max 300h available — ≤ type, resource limit)."],
+["In Ex 3, Machine 3 constraint (A needs 4h, B needs 7h, available=812h) is:","7x₁ + 4x₂ ≤ 812","4x₁ + 7x₂ ≥ 812","4x₁ + 4x₂ ≤ 812","4x₁ + 7x₂ ≤ 812",3,"Applied","Machine 3: 4x₁ + 7x₂ ≤ 812 (A needs 4h/unit, B needs 7h/unit, 812h maximum available)."],
+["In case study: Machine B capacity increases by 10 hours (shadow price=2). Change in profit:","$20 increase (10 × 2)","$40 increase","$10 increase","$60 increase",0,"Applied","ΔProfit = ΔRHS × shadow price = 10 × $2 = $20 increase (valid if 10 is within range of feasibility)."],
+["Variable X (objective coeff=4, range of optimality=[3,6]). If profit of X changes to $5:","A new solution is required","The solution X=40, Y=60 remains optimal ($5 is within [3,6])","The feasible region changes","The shadow price changes",1,"Applied","$5 is within range of optimality [3,6] → same optimal solution X=40, Y=60 holds. Only P value changes."],
+["The x-intercept of the line x₁ + 4x₂ = 20 is:","(0, 5)","(5, 0)","(0, 20)","(20, 0)",3,"Applied","Set x₂=0: x₁=20. x-intercept = (20, 0). [y-intercept: set x₁=0: 4x₂=20, x₂=5 → (0,5)]"],
+["In a maximization problem, Z=50 at (10,0), Z=40 at (0,8), Z=60 at (6,4). The optimal solution is:","(6, 4) with Z=60","(10, 0) with Z=50","(0, 8) with Z=40","Cannot be determined",0,"Applied","Maximization: choose the LARGEST Z value. Z=60 at (6,4) is the highest → optimal solution is (6,4)."],
+["The OR procedure step 'translate into a model' corresponds to:","Implementing the solution","Writing the LP mathematical formulation","Identifying the problem","Finding corner points graphically",1,"Applied","'Translate actual situation into model' = write the mathematical LP formulation (variables, objective, constraints)."],
+["In the case study sensitivity report: variable X has reduced cost=0. This means:","X is not in the optimal solution","X IS in the optimal solution (basic variable)","X's profit must increase","The constraint for X is non-binding",2,"Applied","Reduced cost=0 → X is a BASIC variable — it is IN the optimal solution (X=40 > 0)."],
+["For the case study, if Machine C capacity decreases by 5 hours (shadow price=2, range=[80,113.333]):","Profit decreases by $10 (5×2), and shadow price still valid","Profit increases by $10","The problem becomes infeasible","A new optimal solution is needed",3,"Applied","RHS decreases from 100 to 95. 95 is within range of feasibility [80,113.333]. ΔProfit=−5×2=−$10. New P=510. Valid since within range."],
+["Which combination correctly pairs each sensitivity concept with its definition?","Shadow price → objective coefficient range; Optimality → RHS range","Reduced cost → shadow price; Feasibility → reduced cost range","Range of optimality → RHS range; Range of feasibility → objective coefficient range","Shadow price → marginal resource value; Range of optimality → objective coefficient range",3,"Applied","Shadow price = marginal value of resource (per unit RHS change). Range of optimality = safe zone for objective coefficients."],
+];
+
+// ══════════════════════════════════════════════════════════════
+// MCQ LOGIC
+// ══════════════════════════════════════════════════════════════
+let mcqFiltered = [...questions];
+let mcqAnswers = new Array(questions.length).fill(null);
+let mcqRevealed = new Array(questions.length).fill(false);
+let mcqCorrectCount = 0;
+let mcqWrongCount = 0;
+const optLetters = ['A','B','C','D'];
+
+function filterQuestions() {
+  const topic = document.getElementById('topicFilter').value;
+  if(topic === 'all') mcqFiltered = [...questions];
+  else mcqFiltered = questions.filter(q => q[6] === topic);
+  renderMCQ();
+}
+
+function shuffleMCQ() {
+  for(let i=mcqFiltered.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [mcqFiltered[i],mcqFiltered[j]]=[mcqFiltered[j],mcqFiltered[i]];
+  }
+  renderMCQ();
+}
+
+function resetMCQ() {
+  mcqFiltered = [...questions];
+  mcqAnswers = new Array(questions.length).fill(null);
+  mcqRevealed = new Array(questions.length).fill(false);
+  mcqCorrectCount = 0; mcqWrongCount = 0;
+  document.getElementById('topicFilter').value = 'all';
+  renderMCQ();
+}
+
+function renderMCQ() {
+  const container = document.getElementById('mcqContainer');
+  mcqCorrectCount = 0; mcqWrongCount = 0;
+  let html = '';
+  mcqFiltered.forEach((q, i) => {
+    const globalIdx = questions.indexOf(q);
+    const answered = mcqAnswers[globalIdx];
+    const revealed = mcqRevealed[globalIdx];
+    if(answered !== null) {
+      if(answered === q[5]) mcqCorrectCount++;
+      else mcqWrongCount++;
+    }
+    const cardClass = revealed ? (answered === q[5] ? 'correct' : 'wrong') : '';
+    html += `<div class="question-card ${cardClass}" id="qcard${globalIdx}">
+      <div class="q-meta">
+        <span class="q-num">Q${i+1} of ${mcqFiltered.length}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip chip-cyan">${q[6]}</span>
+          ${revealed ? `<span class="chip ${answered===q[5]?'chip-emerald':'chip-rose'}">${answered===q[5]?'✓ Correct':'✗ Wrong'}</span>` : ''}
+        </div>
+      </div>
+      <div class="q-text">${q[0]}</div>
+      <div class="options">`;
+    for(let j=0;j<4;j++){
+      let cls = '';
+      if(revealed){
+        if(j === q[5]) cls = 'correct-ans disabled';
+        else if(j === answered && answered !== q[5]) cls = 'wrong-ans disabled';
+        else cls = 'disabled';
+      } else if(answered === j) cls = 'selected';
+      html += `<div class="option ${cls}" onclick="selectAnswer(${globalIdx},${j},${i})" id="opt${globalIdx}_${j}">
+        <div class="opt-letter">${optLetters[j]}</div>
+        <div>${q[j+1]}</div>
+      </div>`;
+    }
+    html += `</div>
+      <div class="explanation ${revealed?'show':''}" id="exp${globalIdx}">
+        <div class="ex-label">💡 EXPLANATION</div>
+        ${revealed ? q[7] : ''}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  updateMCQStats();
+}
+
+function selectAnswer(globalIdx, optIdx, listIdx) {
+  if(mcqRevealed[globalIdx]) return;
+  mcqAnswers[globalIdx] = optIdx;
+  mcqRevealed[globalIdx] = true;
+  const q = questions[globalIdx];
+  const correct = optIdx === q[5];
+  if(correct) mcqCorrectCount++; else mcqWrongCount++;
+  // Update card
+  const card = document.getElementById(`qcard${globalIdx}`);
+  card.classList.add(correct ? 'correct' : 'wrong');
+  for(let j=0;j<4;j++){
+    const opt = document.getElementById(`opt${globalIdx}_${j}`);
+    opt.classList.add('disabled');
+    if(j===q[5]) opt.classList.add('correct-ans');
+    else if(j===optIdx && !correct) opt.classList.add('wrong-ans');
+  }
+  // Show explanation
+  const exp = document.getElementById(`exp${globalIdx}`);
+  exp.innerHTML = `<div class="ex-label">💡 EXPLANATION</div>${q[7]}`;
+  exp.classList.add('show');
+  // Update meta
+  const meta = card.querySelector('.q-meta div');
+  meta.innerHTML += `<span class="chip ${correct?'chip-emerald':'chip-rose'}">${correct?'✓ Correct':'✗ Wrong'}</span>`;
+  updateMCQStats();
+}
+
+function updateMCQStats() {
+  const answered = mcqRevealed.filter(Boolean).length;
+  document.getElementById('statTotal').textContent = mcqFiltered.length;
+  document.getElementById('statCorrect').textContent = mcqCorrectCount;
+  document.getElementById('statWrong').textContent = mcqWrongCount;
+  const pct = answered > 0 ? Math.round(mcqCorrectCount/answered*100) : 0;
+  document.getElementById('statPct').textContent = pct + '%';
+  document.getElementById('mcqProgress').style.width = (mcqFiltered.length > 0 ? answered/mcqFiltered.length*100 : 0) + '%';
+}
+
+// ══════════════════════════════════════════════════════════════
+// TRUE/FALSE DATA (30 questions)
+// ══════════════════════════════════════════════════════════════
+const tfQuestions = [
+  {s:"Linear programming problems always involve only maximizing profit.",ans:false,exp:"LP can involve EITHER maximization (profit, revenue) OR minimization (cost, waste, time). Both are valid."},
+  {s:"Decision variables represent the quantities we want to determine in an LP problem.",ans:true,exp:"TRUE — decision variables (x₁, x₂...) are exactly the unknown choices we want to find the values of."},
+  {s:"The objective function in linear programming must always be linear.",ans:true,exp:"TRUE — 'Linear' Programming requires both the objective function AND constraints to be linear."},
+  {s:"Constraints in LP can ONLY be inequalities (≤ or ≥) — never equalities.",ans:false,exp:"FALSE — constraints can be ≤, ≥, or = (equality). All three types are valid in LP formulations."},
+  {s:"The graphical solution method can be used for LP problems with exactly two decision variables.",ans:true,exp:"TRUE — the graphical method is designed specifically for 2-variable LP problems (2D graph)."},
+  {s:"The optimal solution of a LP problem always lies strictly inside the feasible region.",ans:false,exp:"FALSE — optimal solution occurs at a CORNER POINT on the BOUNDARY of the feasible region, not inside."},
+  {s:"Non-negativity constraints are optional and can be omitted in LP formulations.",ans:false,exp:"FALSE — non-negativity constraints (x₁,x₂≥0) are ESSENTIAL. Without them, negative production would be 'allowed'."},
+  {s:"If two corner points give the same optimal Z value, any point on the segment between them is also optimal.",ans:true,exp:"TRUE — this is the definition of Alternative Optimal Solutions. The entire edge segment is optimal."},
+  {s:"LP problems can only be solved using the simplex method — no other method exists.",ans:false,exp:"FALSE — LP can be solved by: graphical method (2 variables), simplex method, transportation/assignment algorithms, etc."},
+  {s:"The optimal solution of a LP problem always lies at a corner (extreme) point of the feasible region.",ans:true,exp:"TRUE — Fundamental Theorem of LP: if an optimal exists, it occurs at a corner (extreme) point."},
+  {s:"If the feasible region is unbounded, the LP problem necessarily has no optimal solution.",ans:false,exp:"FALSE — unbounded feasible region may still have an optimal minimum (in minimization). It only lacks a finite maximum if maximizing."},
+  {s:"The shadow price of a binding constraint tells you how much the objective improves per unit increase in RHS.",ans:true,exp:"TRUE — shadow price = marginal value of the resource = ΔZ per unit ΔRHS (within range of feasibility)."},
+  {s:"If the shadow price of a constraint is zero, that resource is fully utilized (binding).",ans:false,exp:"FALSE — shadow price = 0 means the constraint is NON-BINDING (has slack). Fully utilized = binding = positive shadow price."},
+  {s:"A binding constraint has LHS equal to RHS (slack = 0) at the optimal solution.",ans:true,exp:"TRUE — binding constraint is 'tight' at the optimal. LHS=RHS means the resource is fully consumed."},
+  {s:"A non-binding constraint has slack or surplus greater than zero at the optimal solution.",ans:true,exp:"TRUE — non-binding means the constraint is not tight. There is leftover capacity (slack) or excess (surplus)."},
+  {s:"Range of optimality applies to the RHS values of constraints.",ans:false,exp:"FALSE — Range of OPTIMALITY applies to OBJECTIVE FUNCTION COEFFICIENTS (profit/cost per unit). RHS is for range of FEASIBILITY."},
+  {s:"Range of feasibility applies to objective function coefficients.",ans:false,exp:"FALSE — Range of FEASIBILITY applies to RHS VALUES of constraints (resource amounts). Objective coefficients → range of OPTIMALITY."},
+  {s:"If a profit coefficient changes within its range of optimality, the current optimal solution remains unchanged.",ans:true,exp:"TRUE — within range of optimality, the same corner point remains optimal. Only the Z value changes."},
+  {s:"If the RHS of a constraint changes beyond its range of feasibility, the shadow price remains valid.",ans:false,exp:"FALSE — beyond range of feasibility, the basis changes and the shadow price is NO LONGER VALID. Re-solve required."},
+  {s:"An infeasible LP has no point that satisfies all constraints simultaneously.",ans:true,exp:"TRUE — infeasible = empty feasible region. No point exists where ALL constraints are satisfied at the same time."},
+  {s:"An unbounded LP problem always means the problem is also infeasible.",ans:false,exp:"FALSE — unbounded and infeasible are DIFFERENT special cases. Unbounded: feasible region exists but Z→∞. Infeasible: no feasible region."},
+  {s:"Alternative optimal solutions occur when the objective function is parallel to a binding constraint.",ans:true,exp:"TRUE — parallel objective function + constraint boundary → entire edge segment is optimal → infinite alternative optima."},
+  {s:"A slack variable is added to ≥ constraints to convert them to equalities.",ans:false,exp:"FALSE — slack is added to ≤ constraints. For ≥ constraints, we SUBTRACT a surplus variable."},
+  {s:"A surplus variable is subtracted from ≥ constraints to convert them to equalities.",ans:true,exp:"TRUE — x₁+x₂ ≥ 8 becomes x₁+x₂ − s = 8 (surplus s ≥ 0). Surplus measures excess above the minimum."},
+  {s:"The feasible region in LP is formed by the intersection of all constraint half-planes.",ans:true,exp:"TRUE — each constraint defines a half-plane. The feasible region = intersection of ALL half-planes (including non-negativity)."},
+  {s:"The graphical method can be effectively used for LP problems with 3 or more decision variables.",ans:false,exp:"FALSE — graphical method is limited to EXACTLY 2 decision variables. 3+ variables require Simplex or other methods."},
+  {s:"Every corner point of the feasible region is necessarily an optimal solution.",ans:false,exp:"FALSE — each corner is a CANDIDATE for optimality. Only one (or a few for alternative optima) gives the best Z value."},
+  {s:"If a constraint has slack = 0 at the optimal solution, it is a binding constraint.",ans:true,exp:"TRUE — slack=0 means the constraint is exactly satisfied (LHS=RHS) → binding → positive shadow price."},
+  {s:"OR stands for Operational Rules.",ans:false,exp:"FALSE — OR stands for OPERATIONS RESEARCH — the application of scientific methods to find optimal decisions."},
+  {s:"The reduced cost of a basic variable (a variable in the optimal solution) is always zero.",ans:true,exp:"TRUE — for any variable currently IN the optimal solution (positive value), its reduced cost = 0."},
+];
+
+let tfAnswered = new Array(tfQuestions.length).fill(null);
+let tfScore = 0;
+
+function renderTF() {
+  const container = document.getElementById('tfContainer');
+  let html = '';
+  tfQuestions.forEach((q, i) => {
+    const ans = tfAnswered[i];
+    const cardClass = ans !== null ? (ans === q.ans ? 'tf-correct' : 'tf-wrong') : '';
+    html += `<div class="tf-card ${cardClass}" id="tfcard${i}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <span class="q-num">Statement ${i+1} of ${tfQuestions.length}</span>
+        ${ans !== null ? `<span class="chip ${ans===q.ans?'chip-emerald':'chip-rose'}">${ans===q.ans?'✓ Correct':'✗ Wrong (Answer: ${q.ans?"TRUE":"FALSE"})'}</span>` : ''}
+      </div>
+      <div class="tf-text">${q.s}</div>
+      <div class="tf-btns">
+        <button class="tf-btn ${ans===true?(ans===q.ans?'tf-selected-t':'tf-selected-f'):''} ${ans!==null?'disabled':''}" 
+          onclick="answerTF(${i}, true)">✓ TRUE</button>
+        <button class="tf-btn ${ans===false?(ans===q.ans?'tf-selected-f':'tf-selected-t'):''} ${ans!==null?'disabled':''}" 
+          onclick="answerTF(${i}, false)">✗ FALSE</button>
+      </div>
+      <div class="tf-result ${ans!==null?'show':''} ${ans!==null?(ans===q.ans?'res-ok':'res-bad'):''}" id="tfres${i}">
+        ${ans!==null ? `<strong>${ans===q.ans?'✓ Correct!':'✗ Wrong!'}</strong> ${q.exp}` : ''}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  updateTFScore();
+}
+
+function answerTF(i, userAns) {
+  if(tfAnswered[i] !== null) return;
+  tfAnswered[i] = userAns;
+  const q = tfQuestions[i];
+  const correct = userAns === q.ans;
+  if(correct) tfScore++;
+  const card = document.getElementById(`tfcard${i}`);
+  card.classList.add(correct ? 'tf-correct' : 'tf-wrong');
+  const trueBtn = card.querySelector('.tf-btn:first-child');
+  const falseBtn = card.querySelector('.tf-btn:last-child');
+  trueBtn.classList.add('disabled'); falseBtn.classList.add('disabled');
+  if(userAns) trueBtn.classList.add(correct?'tf-selected-t':'tf-selected-f');
+  else falseBtn.classList.add(correct?'tf-selected-f':'tf-selected-t');
+  const res = document.getElementById(`tfres${i}`);
+  res.innerHTML = `<strong>${correct?'✓ Correct!':'✗ Wrong! Correct answer: '+q.ans.toString().toUpperCase()}</strong> ${q.exp}`;
+  res.className = `tf-result show ${correct?'res-ok':'res-bad'}`;
+  // Update header chip
+  const meta = card.querySelector('.q-num').parentElement;
+  if(meta.querySelectorAll('.chip').length === 0) {
+    const chip = document.createElement('span');
+    chip.className = `chip ${correct?'chip-emerald':'chip-rose'}`;
+    chip.textContent = correct ? '✓ Correct' : `✗ Wrong (${q.ans?'TRUE':'FALSE'})`;
+    meta.appendChild(chip);
+  }
+  updateTFScore();
+}
+
+function resetTF() {
+  tfAnswered = new Array(tfQuestions.length).fill(null);
+  tfScore = 0;
+  renderTF();
+}
+
+function updateTFScore() {
+  const answered = tfAnswered.filter(a => a !== null).length;
+  document.getElementById('tfScore').textContent = `${tfScore}/${answered}`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// EXAM MODE
+// ══════════════════════════════════════════════════════════════
+let examCount = 20;
+let examQuestions = [];
+let examAnswers = [];
+let examRevealed = [];
+let examTimer = null;
+let examSeconds = 0;
+let examCorrect = 0;
+
+function selectExamCount(el, n) {
+  document.querySelectorAll('.exam-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  examCount = n;
+}
+
+function startExam() {
+  const shuffled = [...questions].sort(() => Math.random() - 0.5);
+  examQuestions = shuffled.slice(0, examCount);
+  examAnswers = new Array(examCount).fill(null);
+  examRevealed = new Array(examCount).fill(false);
+  examCorrect = 0;
+  examSeconds = examCount * 90;
+  document.getElementById('examStart').style.display = 'none';
+  document.getElementById('examMode').style.display = 'block';
+  document.getElementById('examResults').style.display = 'none';
+  renderExam();
+  startTimer();
+}
+
+function renderExam() {
+  const container = document.getElementById('examContainer');
+  document.getElementById('examCurrent').textContent = `${examQuestions.length}Q`;
+  document.getElementById('examScore').textContent = examCorrect;
+  let html = '';
+  examQuestions.forEach((q, i) => {
+    const answered = examAnswers[i];
+    html += `<div class="question-card" id="eq${i}" style="margin-bottom:14px">
+      <div class="q-meta">
+        <span class="q-num" style="color:var(--amber);font-size:14px;font-weight:700">Q${i+1}</span>
+        <span class="chip chip-cyan" style="font-size:10px">${q[6]}</span>
+      </div>
+      <div class="q-text">${q[0]}</div>
+      <div class="options">`;
+    for(let j=0;j<4;j++){
+      const sel = answered === j;
+      html += `<div class="option ${sel?'selected':''}" onclick="examSelect(${i},${j})" id="eoq${i}_${j}">
+        <div class="opt-letter">${optLetters[j]}</div>
+        <div>${q[j+1]}</div>
+      </div>`;
+    }
+    html += `</div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+function examSelect(qIdx, optIdx) {
+  if(examRevealed[qIdx]) return;
+  const prev = examAnswers[qIdx];
+  examAnswers[qIdx] = optIdx;
+  // Update UI
+  for(let j=0;j<4;j++){
+    const opt = document.getElementById(`eoq${qIdx}_${j}`);
+    if(opt) { opt.classList.remove('selected'); if(j===optIdx) opt.classList.add('selected'); }
+  }
+  // Count answered
+  const done = examAnswers.filter(a=>a!==null).length;
+  const pct = done / examQuestions.length * 100;
+  document.getElementById('examProgress').style.width = pct + '%';
+}
+
+function startTimer() {
+  if(examTimer) clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    examSeconds--;
+    const m = Math.floor(examSeconds/60);
+    const s = examSeconds % 60;
+    const timerEl = document.getElementById('examTimer');
+    if(timerEl) {
+      timerEl.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      if(examSeconds <= 60) timerEl.classList.add('urgent');
+    }
+    if(examSeconds <= 0) { clearInterval(examTimer); submitExam(); }
+  }, 1000);
+}
+
+function submitExam() {
+  if(examTimer) clearInterval(examTimer);
+  examCorrect = 0;
+  examAnswers.forEach((ans, i) => {
+    if(ans === examQuestions[i][5]) examCorrect++;
+  });
+  const pct = Math.round(examCorrect / examQuestions.length * 100);
+  document.getElementById('examMode').style.display = 'none';
+  document.getElementById('examResults').style.display = 'block';
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('resCorrect').textContent = examCorrect;
+  document.getElementById('resWrong').textContent = examQuestions.length - examCorrect;
+  document.getElementById('resTotal').textContent = examQuestions.length;
+  document.getElementById('scoreCircle').style.setProperty('--pct', pct*3.6+'deg');
+  // Grade
+  let grade, msg, color;
+  if(pct >= 90){grade='A+';msg='🏆 Exceptional! You are fully ready to top the class!';color='var(--emerald)'}
+  else if(pct >= 80){grade='A';msg='🌟 Excellent work! Very well prepared.';color='var(--cyan)'}
+  else if(pct >= 70){grade='B';msg='👍 Good performance! Review the weak areas.';color='var(--amber)'}
+  else if(pct >= 60){grade='C';msg='📚 Needs more practice. Focus on wrong answers.';color='#fb923c'}
+  else{grade='D';msg='⚠️ Keep studying! Review notes and retry.';color='var(--rose)'}
+  const badge = document.getElementById('gradeBadge');
+  badge.textContent = grade;
+  badge.style.background = `rgba(${color.includes('emerald')?'52,211,153':color.includes('cyan')?'34,211,238':color.includes('amber')?'251,191,36':'251,113,133'},0.15)`;
+  badge.style.border = `1px solid ${color}`;
+  badge.style.color = color;
+  document.getElementById('gradeMsg').textContent = msg;
+}
+
+function retakeExam() {
+  document.getElementById('examResults').style.display = 'none';
+  document.getElementById('examReview').style.display = 'none';
+  document.getElementById('examStart').style.display = 'block';
+}
+
+function reviewExam() {
+  const rev = document.getElementById('examReview');
+  rev.style.display = rev.style.display === 'none' ? 'block' : 'none';
+  if(rev.style.display === 'none') return;
+  let html = '<h2 style="margin-bottom:16px;color:var(--amber)">📋 Answer Review</h2>';
+  examQuestions.forEach((q, i) => {
+    const userAns = examAnswers[i];
+    const correct = userAns === q[5];
+    html += `<div class="question-card ${correct?'correct':'wrong'}" style="margin-bottom:12px">
+      <div class="q-meta">
+        <span class="q-num">Q${i+1}</span>
+        <span class="chip ${correct?'chip-emerald':'chip-rose'}">${correct?'✓ Correct':'✗ Wrong'}</span>
+      </div>
+      <div class="q-text" style="font-size:14px">${q[0]}</div>
+      <div style="margin-top:10px;font-size:13px">`;
+    if(!correct && userAns!==null) html+=`<div style="color:var(--rose);margin-bottom:4px">Your answer: <strong>${optLetters[userAns]}. ${q[userAns+1]}</strong></div>`;
+    html+=`<div style="color:var(--emerald)">Correct: <strong>${optLetters[q[5]]}. ${q[q[5]+1]}</strong></div>
+      <div style="color:var(--text2);margin-top:6px;padding:8px;background:rgba(34,211,238,0.05);border-radius:8px;border:1px solid rgba(34,211,238,0.1)">💡 ${q[7]}</div>
+      </div></div>`;
+  });
+  rev.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════════════
+// INITIALIZATION
+// ══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderCard();
+  filterQuestions();
+  renderTF();
+});
+</script>
+</body>
+</html>
